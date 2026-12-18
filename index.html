@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Статистика – помагало за олимпиадата (XI клас)</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#fff; --ink:#1d2433; --muted:#5b6475; --line:#dde2ea;
+  --acc:#1f6feb; --acc-soft:#e8f0fe; --ok:#1a7f37; --ok-soft:#e6f4ea; --bad:#c62828; --bad-soft:#fdecea;
+  --warn:#9a6700; --warn-soft:#fff6db; --xl:#107c41; --xl-soft:#e9f5ee;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.55}
+header.top{background:#16325c;color:#fff;padding:14px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+header.top h1{font-size:19px;margin:0;font-weight:600}
+header.top .sub{font-size:13px;opacity:.85}
+header.top .btns{display:flex;gap:6px;flex-wrap:wrap}
+header.top button{background:#2b4c80;color:#fff;border:1px solid #4c6fa8;border-radius:6px;padding:6px 10px;font-size:13px;cursor:pointer}
+header.top button:hover{background:#3a5f9c}
+.layout{display:flex;max-width:1280px;margin:0 auto}
+nav.side{width:270px;flex:0 0 270px;padding:14px 10px;position:sticky;top:62px;align-self:flex-start;max-height:calc(100vh - 62px);overflow:auto}
+nav.side a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:14.5px;margin-bottom:2px}
+nav.side a:hover{background:var(--acc-soft)}
+nav.side a.active{background:var(--acc);color:#fff}
+nav.side .num{display:inline-block;width:24px;font-weight:600}
+nav.side .grp{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:12px 10px 4px}
+main{flex:1;min-width:0;padding:18px 22px 60px}
+section.topic{display:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px 26px;margin-bottom:24px}
+section.topic.shown{display:block}
+section.topic h2{margin:0 0 6px;font-size:24px;color:#16325c}
+section.topic .lead{color:var(--muted);margin:0 0 16px}
+h3{font-size:19px;margin:26px 0 8px;color:#16325c;border-bottom:2px solid var(--acc-soft);padding-bottom:4px}
+h4{font-size:16px;margin:18px 0 6px}
+p{margin:8px 0}
+.box{border-radius:8px;padding:12px 16px;margin:14px 0;border:1px solid var(--line)}
+.box>.ttl{font-weight:700;margin-bottom:6px;display:block}
+.box.def{background:var(--acc-soft);border-color:#c6d8fb}
+.box.ex{background:#fafbfc}
+.box.warn{background:var(--warn-soft);border-color:#f0dc9b}
+.box.xl{background:var(--xl-soft);border-color:#b9dfc7}
+.box.calc{background:#f3f6ff;border:2px solid #b9cdf7}
+.box.task{background:#fff8f0;border:2px solid #f3c99a}
+.box.ref{background:#f6f2fb;border-color:#d9c9ef}
+.formula{font-family:"Cambria Math","Times New Roman",serif;font-size:17px;background:#fff;border:1px dashed #b7c3d6;border-radius:6px;padding:6px 12px;display:inline-block;margin:4px 0}
+code,.mono{font-family:Consolas,"Courier New",monospace;font-size:14px;background:#eef1f5;padding:1px 5px;border-radius:4px}
+table.t{border-collapse:collapse;margin:8px 0;font-size:14.5px}
+table.t th,table.t td{border:1px solid #c9d1dd;padding:4px 9px;text-align:right}
+table.t th{background:#eef2f8;text-align:center}
+table.t td.l,table.t th.l{text-align:left}
+textarea,input[type=text],input[type=number],select{font:inherit;font-size:15px;border:1px solid #b7c3d6;border-radius:6px;padding:5px 8px;background:#fff}
+textarea{width:100%;min-height:62px}
+input[type=text].sm,input[type=number].sm{width:110px}
+label{margin-right:10px}
+button.b{background:var(--acc);color:#fff;border:0;border-radius:6px;padding:7px 14px;font-size:14.5px;cursor:pointer;margin:4px 6px 4px 0}
+button.b:hover{filter:brightness(1.08)}
+button.b2{background:#fff;color:var(--acc);border:1px solid var(--acc);border-radius:6px;padding:6px 12px;font-size:14px;cursor:pointer;margin:4px 6px 4px 0}
+.out{margin-top:10px}
+.out:empty{display:none}
+.res{background:#fff;border:1px solid #c6d4ee;border-radius:6px;padding:10px 14px}
+.ok{color:var(--ok);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.hint{color:var(--muted);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin:6px 0}
+.steps{background:#fff;border-left:4px solid var(--acc);padding:8px 14px;margin-top:8px}
+details{margin:6px 0}
+details summary{cursor:pointer;color:var(--acc);font-weight:600}
+.ans{display:inline-block;background:#fff;border:1px solid #d9c9ef;border-radius:4px;padding:0 6px;margin:2px 3px;font-size:14px}
+.q{border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0;background:#fff}
+.q .qt{font-weight:600}
+.q label{display:block;margin:4px 0;cursor:pointer}
+.q.right{border-color:#8fd19e;background:var(--ok-soft)}
+.q.wrong{border-color:#efa3a3;background:var(--bad-soft)}
+.q.skip{border-color:#e6cf7f;background:var(--warn-soft)}
+.q .expl{display:none;margin-top:6px;font-size:14.5px;color:#333}
+.q.done .expl{display:block}
+.score{font-size:20px;font-weight:700;margin:10px 0}
+svg text{font-family:"Segoe UI",Arial,sans-serif}
+.pill{display:inline-block;background:#eef2f8;border-radius:12px;padding:1px 9px;font-size:13px;margin:2px}
+.check li{list-style:none;margin:4px 0}
+.check li input{margin-right:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.press{font-family:Georgia,"Times New Roman",serif;background:#fff;border:1px solid #c9d1dd;padding:16px 22px;border-radius:4px}
+.press h4{font-family:"Segoe UI",Arial,sans-serif;margin-top:0}
+.ptable{display:none}
+.printonly{display:none}
+@media (max-width:860px){
+  .layout{display:block}
+  nav.side{position:static;width:auto;max-height:none;display:flex;flex-wrap:wrap}
+  nav.side a{font-size:13px;padding:4px 8px}
+  nav.side .grp{width:100%}
+  main{padding:10px}
+  section.topic{padding:14px}
+  .two{grid-template-columns:1fr}
+}
+@media print{
+  @page{margin:14mm}
+  body{background:#fff;font-size:11.5pt}
+  header.top,nav.side,button,.noprint{display:none !important}
+  main{padding:0}
+  section.topic{border:0;padding:0;margin:0 0 10mm}
+  body.p-current section.topic{display:none}
+  body.p-current section.topic.shown{display:block}
+  body.p-all section.topic{display:block !important;page-break-after:always}
+  body.p-test section.topic{display:none !important}
+  body.p-test section#t12{display:block !important}
+  body.p-test #t12 .notest{display:none}
+  body.p-test .q .expl{display:none !important}
+  body.p-test .q{background:#fff !important;border-color:#bbb !important}
+  body.p-test #testScore{display:none}
+  .box.calc,.box.task{break-inside:avoid}
+  .box{break-inside:avoid}
+  .q{break-inside:avoid}
+  .printonly{display:block}
+  a{color:#000}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <h1>Статистика – помагало за Европейската олимпиада по статистика</h1>
+    <div class="sub">Категория А · XI клас · профил „Икономическо развитие“</div>
+  </div>
+  <div class="btns">
+    <button onclick="doPrint('p-current')" title="Печат или PDF само на отворената тема">🖨 Текуща тема</button>
+    <button onclick="doPrint('p-all')" title="Печат или PDF на цялото помагало">🖨 Цялото помагало</button>
+    <button onclick="doPrint('p-test')" title="Печат на теста от тема 12, отговорите са накрая">🖨 Тест с отговори</button>
+  </div>
+</header>
+<div class="layout">
+<nav class="side" id="nav">
+  <div class="grp">Основи</div>
+  <a href="#t1"><span class="num">1</span>Статистика и НСИ</a>
+  <a href="#t2"><span class="num">2</span>Основни понятия</a>
+  <a href="#t3"><span class="num">3</span>Таблици и графики</a>
+  <a href="#t4"><span class="num">4</span>Величини, средни, разсейване</a>
+  <a href="#t5"><span class="num">5</span>Динамика и индекси</a>
+  <div class="grp">Вероятности и модели</div>
+  <a href="#t6"><span class="num">6</span>Вероятности</a>
+  <a href="#t7"><span class="num">7</span>Нормално разпределение</a>
+  <a href="#t8"><span class="num">8</span>Корелация и регресия</a>
+  <a href="#t9"><span class="num">9</span>Извадки и интервали</a>
+  <div class="grp">Олимпиадата</div>
+  <a href="#t10"><span class="num">10</span>НСИ и Евростат (Тест 2)</a>
+  <a href="#t11"><span class="num">11</span>Статистическа публикация (Тест 3)</a>
+  <a href="#t12"><span class="num">12</span>Тест като на олимпиадата</a>
+  <a href="#t13"><span class="num">13</span>Втори етап – докладът</a>
+  <div class="grp">Помощ</div>
+  <a href="#t0"><span class="num">?</span>Как се ползва</a>
+</nav>
+<main id="main">
+<!-- ================= ПОМОЩ ================= -->
+<section class="topic" id="t0">
+<h2>Как се ползва това помагало</h2>
+<p class="lead">Помагало за подготовка за Европейската олимпиада по статистика на НСИ, категория А (X–XII клас).</p>
+
+<h3>Какво има в олимпиадата</h3>
+<table class="t">
+<tr><th class="l">Етап</th><th class="l">Какво се прави</th><th class="l">Тема тук</th></tr>
+<tr><td class="l">Първи етап, Тест 1</td><td class="l">10 въпроса: статистически понятия, графики, вероятности</td><td class="l">теми 1–9 и 12</td></tr>
+<tr><td class="l">Първи етап, Тест 2</td><td class="l">10 въпроса: търсене на данни в сайтовете на НСИ и Евростат</td><td class="l">тема 10</td></tr>
+<tr><td class="l">Първи етап, Тест 3</td><td class="l">10 въпроса върху една статистическа публикация</td><td class="l">тема 11</td></tr>
+<tr><td class="l">Втори етап</td><td class="l">Доклад до 8 страници върху данни, дадени от НСИ</td><td class="l">тема 13</td></tr>
+</table>
+<p>Във всеки тест: <b>+1</b> точка за верен отговор, <b>−0,33</b> за грешен, <b>0</b> за празен. Затова не отговаряй наслуки, ако не можеш да изключиш поне един отговор.</p>
+<div class="box warn"><span class="ttl">Вторият етап тежи най-много</span>По регламента от 2026 г. крайната оценка е <b>0,25 × първи етап + 0,75 × втори етап</b>. Тестовете са важни, но докладът решава класирането. Провери регламента за текущата година на сайта на олимпиадата.</div>
+
+<h3>Как е устроена всяка тема</h3>
+<ul>
+<li><b>Обяснение</b> – с примери от география, икономика и търговия.</li>
+<li><div class="box calc" style="display:inline-block;margin:2px 0;padding:2px 10px">Реши</div> – въвеждаш свои данни и получаваш резултата заедно с пътя до него.</li>
+<li><div class="box task" style="display:inline-block;margin:2px 0;padding:2px 10px">Упражнение</div> – задача с нови числа всеки път. Пишеш отговора и натискаш „Провери“.</li>
+<li><div class="box xl" style="display:inline-block;margin:2px 0;padding:2px 10px">Excel / Google Sheets</div> – как се прави същото в таблица.</li>
+<li><div class="box ref" style="display:inline-block;margin:2px 0;padding:2px 10px">Сборник на НСИ</div> – номера на задачи от сборника за олимпиадата, категория А, и отговорите им (скрити, докато не ги поискаш).</li>
+</ul>
+
+<h3>Как се въвеждат числа</h3>
+<p>Числата се разделят с <b>интервал</b>, <b>точка и запетая</b> или <b>нов ред</b>. Десетичният знак може да е запетая или точка: <code>12,5; 13; 14,2</code> или <code>12.5 13 14.2</code>.</p>
+<p>Ако пишеш „12, 13, 14“ (запетая и интервал), също се разбира като три числа.</p>
+
+<h3>Формули в Excel</h3>
+<p>При български регионални настройки аргументите във формулите се разделят с <b>точка и запетая</b>: <code>=NORM.DIST(215;200;10;TRUE)</code>. В Google Sheets или Excel с английски настройки се пише запетая: <code>=NORM.DIST(215,200,10,TRUE)</code>. Имената на функциите са на английски и в двата случая.</p>
+
+<h3>Печат и PDF</h3>
+<p>Бутоните горе вдясно отпечатват <b>текущата тема</b>, <b>цялото помагало</b> или <b>теста от тема 12 с отговорите накрая</b>. За PDF избери „Save as PDF“ / „Запиши като PDF“ в прозореца за печат.</p>
+
+<h3>Полезни адреси</h3>
+<ul>
+<li>Сборник на НСИ със задачи за олимпиадата: <a href="https://www.nsi.bg/sites/default/files/files/pages/uplf/NSI_Olimpiada.pdf" target="_blank" rel="noopener">NSI_Olimpiada.pdf</a></li>
+<li>Сайт на олимпиадата (България): <a href="https://www.nsi.bg/esc-2027/" target="_blank" rel="noopener">nsi.bg/esc-2027</a></li>
+<li>Европейски сайт на олимпиадата: <a href="https://www.statscompetition.eu" target="_blank" rel="noopener">statscompetition.eu</a></li>
+<li>НСИ: <a href="https://www.nsi.bg/" target="_blank" rel="noopener">nsi.bg</a> · Евростат: <a href="https://ec.europa.eu/eurostat/data/database" target="_blank" rel="noopener">база данни</a></li>
+</ul>
+</section>
+
+<!-- ================= ТЕМА 1 ================= -->
+<section class="topic" id="t1">
+<h2>1. Какво е статистика. Националният статистически институт</h2>
+<p class="lead">Статистиката събира, подрежда и обяснява данни за масови явления: хора, фирми, цени, стоки, региони.</p>
+
+<h3>Какво прави статистиката</h3>
+<p>Една фирма продава в 30 града. За един ден знае продажбите на всеки магазин. Статистиката отговаря на въпроси като:</p>
+<ul>
+<li>Колко е продадено средно на магазин? Кой град е първи? Колко са различни градовете помежду си?</li>
+<li>Расте ли продажбата спрямо миналата година и с колко процента?</li>
+<li>Ако питаме 500 клиенти, какво можем да кажем за всички 200 000 клиенти?</li>
+</ul>
+<div class="box def"><span class="ttl">Два дяла на статистиката</span>
+<b>Описателна (дескриптивна) статистика</b> – описва данните, които имаме: таблици, графики, средни, проценти.<br>
+<b>Извадкова (индуктивна) статистика</b> – от данни за част (извадка) прави изводи за цялото, като посочва колко сигурен е изводът. Тук влизат вероятностите, доверителните интервали и проверката на хипотези.</div>
+
+<h3>Официална статистика</h3>
+<p><b>Официалната статистика</b> е тази, която държавата произвежда по закон и по общи правила с другите държави от ЕС. В България това е <b>Националният статистически институт (НСИ)</b>. В Европейския съюз данните на всички държави събира и сравнява <b>Евростат</b>. Заедно те са част от <b>Европейската статистическа система</b>.</p>
+<div class="two">
+<div class="box ex"><span class="ttl">Какви данни публикува НСИ</span>
+<ul style="margin:0;padding-left:18px">
+<li>население: раждания, смъртност, миграция, преброявания;</li>
+<li>пазар на труда: заети, безработица, заплати;</li>
+<li>икономика: БВП, инфлация (индекс на потребителските цени), външна търговия, промишленост;</li>
+<li>домакинства: доходи, разходи, бедност;</li>
+<li>туризъм, образование, култура, околна среда, информационни технологии.</li>
+</ul></div>
+<div class="box ex"><span class="ttl">Откъде НСИ взима данните</span>
+<ul style="margin:0;padding-left:18px">
+<li><b>изчерпателни наблюдения</b> – обхващат всички единици (например преброяването на населението);</li>
+<li><b>извадкови изследвания</b> – анкети на част от хората или фирмите (Наблюдение на работната сила, Бюджети на домакинствата);</li>
+<li><b>административни източници</b> – регистри на други институции (гражданска регистрация, данъчни данни).</li>
+</ul></div>
+</div>
+
+<div class="box def"><span class="ttl">Принципи на официалната статистика (по Кодекса на европейската статистика)</span>
+<b>Професионална независимост</b> – никой не може да нарежда на статистиците какво да публикуват.
+<b>Статистическа тайна</b> – данните за отделен човек или фирма не се разкриват.
+<b>Безпристрастност</b> – всички потребители получават данните едновременно, по предварителен <b>календар</b> на публикациите.
+<b>Точност, навременност, сравнимост</b> – еднакви методи във времето и между държавите.</div>
+
+<div class="box warn"><span class="ttl">Внимание</span>„Статистика“ има два смисъла: <b>наука</b> (методите) и <b>числата</b> („статистиката за безработицата“). В тестовете често се пита кое е <b>изчерпателно</b> и кое <b>извадково</b> наблюдение.</div>
+
+<h3>Провери се</h3>
+<div class="box task"><span class="ttl">Упражнение</span><div id="mc1"></div></div>
+</section>
+
+<!-- ================= ТЕМА 2 ================= -->
+<section class="topic" id="t2">
+<h2>2. Основни понятия</h2>
+<p class="lead">Съвкупност, единица, признак, вариант, видове признаци и скали.</p>
+
+<h3>Съвкупност, единица, признак</h3>
+<div class="box def"><span class="ttl">Определения</span>
+<b>Статистическа съвкупност</b> – всички обекти, които изучаваме (всички хотели в област Варна).<br>
+<b>Единица на съвкупността</b> – един обект от нея (един хотел).<br>
+<b>Признак</b> – свойство, което наблюдаваме у единиците (брой легла, категория, град).<br>
+<b>Вариант (стойност)</b> – конкретната стойност на признака за единицата (120 легла, 4 звезди, „Варна“).<br>
+<b>Обем на съвкупността</b> – брой единици, бележи се с <i>N</i> (за извадка – <i>n</i>).</div>
+
+<h3>Видове признаци</h3>
+<table class="t">
+<tr><th class="l">Вид</th><th class="l">Какво е</th><th class="l">Примери</th></tr>
+<tr><td class="l"><b>Качествен (категориен)</b></td><td class="l">стойностите са думи, групи</td><td class="l">пол, област, вид отпадък, марка</td></tr>
+<tr><td class="l">&nbsp;&nbsp;– номинален</td><td class="l">групите нямат ред</td><td class="l">цвят, държава, отрасъл</td></tr>
+<tr><td class="l">&nbsp;&nbsp;– порядков (ординален)</td><td class="l">групите имат естествен ред</td><td class="l">образование (основно &lt; средно &lt; висше), категория на хотел, оценка „добър, много добър“</td></tr>
+<tr><td class="l"><b>Количествен (числов)</b></td><td class="l">стойностите са числа, които могат да се сравняват и смятат</td><td class="l">доход, ръст, брой деца</td></tr>
+<tr><td class="l">&nbsp;&nbsp;– дискретен (прекъснат)</td><td class="l">брои се, приема отделни стойности</td><td class="l">брой членове на домакинството, брой продадени коли</td></tr>
+<tr><td class="l">&nbsp;&nbsp;– непрекъснат</td><td class="l">измерва се, може всяко число в интервал</td><td class="l">тегло, време, площ, температура</td></tr>
+</table>
+<div class="box warn"><span class="ttl">Капани</span>
+<ul style="margin:0;padding-left:18px">
+<li><b>Пощенският код и ЕГН са числа, но признакът е качествен</b> – няма смисъл да ги събираме или да смятаме средна.</li>
+<li>Възрастта в навършени години е дискретна по запис, но по природа е непрекъсната. В тестовете обикновено се приема за непрекъсната.</li>
+<li>Средна може да се смята само при количествен признак. При порядков има медиана, при номинален – само мода.</li>
+</ul></div>
+
+<h3>Какво може да се смята при всеки вид</h3>
+<table class="t">
+<tr><th class="l">Признак</th><th>Мода</th><th>Медиана, квартили</th><th>Средна, σ</th></tr>
+<tr><td class="l">номинален</td><td>✔</td><td>✘</td><td>✘</td></tr>
+<tr><td class="l">порядков</td><td>✔</td><td>✔</td><td>✘</td></tr>
+<tr><td class="l">количествен</td><td>✔</td><td>✔</td><td>✔</td></tr>
+</table>
+
+<h3>Наблюдение: изчерпателно или извадково</h3>
+<p><b>Изчерпателно</b> – наблюдават се всички единици (преброяване). <b>Извадково</b> – само част от тях, избрана така, че да представя цялото (тема 9).</p>
+<p><b>Момент</b> или <b>период</b> на наблюдение: населението се брои <i>към 31 декември</i> (момент), а ражданията се броят <i>за година</i> (период). Това е важно при търсене на данни в НСИ.</p>
+
+<h3>Провери се</h3>
+<div class="box task"><span class="ttl">Упражнение: какъв е признакът?</span>
+<p class="hint">Всеки път се показват 6 случайни признака.</p>
+<div id="ex2"></div></div>
+<div class="box ref"><span class="ttl">Сборник на НСИ</span><div data-ref="149"></div><p class="hint">Тази тема в сборника е предимно в категория Б (задачи от 151 нататък): видове признаци, скали.</p></div>
+</section>
+<!-- ================= ТЕМА 3 ================= -->
+<section class="topic" id="t3">
+<h2>3. Групиране, таблици, графики</h2>
+<p class="lead">Как се подреждат данните, как се чете кръстосана таблица и как графиката може да подведе.</p>
+
+<h3>Честоти</h3>
+<div class="box def"><span class="ttl">Видове честоти</span>
+<b>Абсолютна честота</b> <i>f</i> – колко пъти се среща стойността.<br>
+<b>Относителна честота</b> (дял) <i>f / n</i> – обикновено в проценти.<br>
+<b>Натрупана (кумулативна) честота</b> – сбор от честотите до дадената стойност включително. Показва колко единици имат стойност „до“ тази.</div>
+<p>Пример: брой звезди на 20 хотела в един курорт.</p>
+<table class="t"><tr><th>Звезди</th><th>f</th><th>Дял</th><th>Натрупан дял</th></tr>
+<tr><td>2</td><td>3</td><td>15%</td><td>15%</td></tr><tr><td>3</td><td>8</td><td>40%</td><td>55%</td></tr><tr><td>4</td><td>7</td><td>35%</td><td>90%</td></tr><tr><td>5</td><td>2</td><td>10%</td><td>100%</td></tr></table>
+<p>Четене: 55% от хотелите са с най-много 3 звезди; 45% са с 4 или 5 звезди.</p>
+
+<h3>Групиране в интервали</h3>
+<p>Когато стойностите са много и различни (заплати, площ на ферми), ги групираме в интервали с еднаква ширина <i>h</i>. Броят на интервалите често се избира по правилото на Стърджес: <span class="formula">k ≈ 1 + 3,322·lg n</span>. Ширината е <span class="formula">h ≈ (max − min) / k</span>, закръглена нагоре до удобно число.</p>
+<p>Средата на интервала (за интервал 20–30 тя е 25) замества стойностите в него, когато се смята средна от групирани данни.</p>
+
+<div class="box calc"><span class="ttl">Реши: таблица на честотите</span>
+<p class="hint">Въведи стойности, разделени със запетая, точка и запетая или нов ред. Може да са думи (Варна, Бургас, Варна…) или числа.</p>
+<textarea id="c3a_in">Варна, Бургас, Варна, Добрич, Варна, Бургас, Шумен, Варна, Бургас, Добрич</textarea>
+<button class="b" onclick="calc3a()">Реши</button>
+<div id="c3a_out" class="out"></div>
+</div>
+
+<div class="box calc"><span class="ttl">Реши: групиране в интервали</span>
+<p class="hint">Въведи числови данни. Ако оставиш началото и ширината празни, ще бъдат избрани по правилото на Стърджес.</p>
+<textarea id="c3b_in">12 15 22 25 27 31 33 34 38 41 42 45 47 52 55 58 61 64 70 78</textarea>
+<div class="row"><label>Начало <input type="text" class="sm" id="c3b_a"></label><label>Ширина h <input type="text" class="sm" id="c3b_h"></label></div>
+<button class="b" onclick="calc3b()">Реши</button>
+<div id="c3b_out" class="out"></div>
+</div>
+
+<h3>Кръстосана таблица (таблица на съчетанията)</h3>
+<p>Показва две качествени променливи едновременно. Пример: 400 туристи по вид настаняване и по това дали са чужденци.</p>
+<table class="t"><tr><th class="l"></th><th>Хотел</th><th>Къща за гости</th><th>Общо</th></tr>
+<tr><td class="l">Българи</td><td>120</td><td>80</td><td>200</td></tr>
+<tr><td class="l">Чужденци</td><td>150</td><td>50</td><td>200</td></tr>
+<tr><td class="l">Общо</td><td>270</td><td>130</td><td>400</td></tr></table>
+<p>Три различни процента от една клетка (150):</p>
+<ul>
+<li><b>от общия брой</b>: 150/400 = 37,5% от всички туристи са чужденци в хотел;</li>
+<li><b>по ред</b>: 150/200 = 75% от чужденците са в хотел;</li>
+<li><b>по колона</b>: 150/270 ≈ 55,6% от гостите на хотели са чужденци.</li>
+</ul>
+<div class="box warn"><span class="ttl">Най-честата грешка</span>„75% от чужденците са в хотел“ и „75% от гостите в хотел са чужденци“ са <b>различни твърдения</b>. Винаги питай: <b>процент от кого?</b> Знаменателят е групата след „от“. Това е същото като условна вероятност (тема 6): P(хотел | чужденец) ≠ P(чужденец | хотел).</div>
+
+<div class="box calc"><span class="ttl">Реши: кръстосана таблица</span>
+<p class="hint">Попълни броевете. Празните редове и колони се пропускат.</p>
+<table class="t" id="c3c_tab"></table>
+<button class="b" onclick="calc3c()">Реши</button>
+<div id="c3c_out" class="out"></div>
+</div>
+
+<h3>Графики: коя за какво</h3>
+<table class="t">
+<tr><th class="l">Графика</th><th class="l">Кога</th></tr>
+<tr><td class="l">Стълбовидна (колони)</td><td class="l">сравняване на групи или години</td></tr>
+<tr><td class="l">Кръгова</td><td class="l">структура: части от цяло, които дават 100%. Ъгълът е <i>дял × 360°</i>.</td></tr>
+<tr><td class="l">Линейна</td><td class="l">изменение във времето (динамичен ред)</td></tr>
+<tr><td class="l">Хистограма</td><td class="l">разпределение на числов признак, групиран в интервали; колоните се допират</td></tr>
+<tr><td class="l">Полигон на натрупаните честоти (огива)</td><td class="l">„колко са до стойност х“; от него се отчитат медиана и квартили</td></tr>
+<tr><td class="l">Диаграма на разсейване</td><td class="l">връзка между два числови признака (тема 8)</td></tr>
+<tr><td class="l">Кутия с мустаци (box plot)</td><td class="l">минимум, Q1, медиана, Q3, максимум (тема 4)</td></tr>
+<tr><td class="l">Картограма</td><td class="l">стойности по области или държави, оцветени по интензитет</td></tr>
+</table>
+
+<h3>Подвеждащи графики</h3>
+<p>Едни и същи данни: продажби на фирма (хил. лв.) – 2024 г.: 96, 2025 г.: 100.</p>
+<div class="two">
+<div><b>Оста започва от 94</b> – изглежда като трикратен ръст.<div id="g3_bad"></div></div>
+<div><b>Оста започва от 0</b> – истинският ръст е около 4%.<div id="g3_good"></div></div>
+</div>
+<div class="box warn"><span class="ttl">На какво да внимаваш в графика</span>
+<ul style="margin:0;padding-left:18px">
+<li>Откъде започва вертикалната ос? Отрязаната ос преувеличава разликите.</li>
+<li>Еднакви ли са стъпките по оста на времето (липсващи години)?</li>
+<li>Абсолютни числа или проценти? Голяма област има повече раждания, но може да има по-нисък коефициент на раждаемост.</li>
+<li>Обемни (3D) и картинни графики: ако картинката е 2 пъти по-висока и 2 пъти по-широка, площта ѝ е 4 пъти по-голяма.</li>
+<li>Две вертикални оси с различен мащаб могат да „покажат“ връзка, която я няма.</li>
+<li>Кръговата графика трябва да дава 100%; ако е отговорено с повече от един отговор, сборът е над 100% и кръгова графика не е подходяща.</li>
+</ul></div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<ul style="margin:0;padding-left:18px">
+<li>Брой на дадена стойност: <code>=COUNTIF(A2:A101;"Варна")</code></li>
+<li>Брой в интервал [20; 30): <code>=COUNTIFS(A2:A101;"&gt;=20";A2:A101;"&lt;30")</code></li>
+<li>Честоти за всички интервали наведнъж: <code>=FREQUENCY(A2:A101;D2:D8)</code>, където D2:D8 са горните граници</li>
+<li>Кръстосана таблица: <b>Insert → PivotTable</b> (в Google Sheets: <b>Вмъкване → Обобщена таблица</b>), после „Show values as → % of row / % of column“</li>
+<li>Графика: маркирай данните → <b>Insert → Chart</b>. Провери от колко започва оста: десен бутон върху оста → Format Axis → Minimum.</li>
+</ul></div>
+
+<div class="box task"><span class="ttl">Упражнение: проценти от кръстосана таблица</span><div id="ex3"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span>
+<p><b>Кръстосани таблици</b> (дялове, „кое твърдение е невярно“):</p><div data-ref="1,5,11,15,25,57,63,73,96,106,116"></div>
+<p><b>Графики</b> (четене и подвеждащи):</p><div data-ref="35,45,55,93,103,113,123,133,143"></div>
+</div>
+</section>
+<!-- ================= ТЕМА 4 ================= -->
+<section class="topic" id="t4">
+<h2>4. Величини, средни, разсейване, асиметрия</h2>
+<p class="lead">Абсолютни и относителни величини, проценти и процентни пунктове, средна, мода, медиана, квартили, стандартно отклонение, коефициент на вариация, асиметрия.</p>
+
+<h3>Абсолютни и относителни величини</h3>
+<p><b>Абсолютна величина</b> – брой или сума с мерна единица: 6 437 360 души, 12 400 т, 3,2 млн. лв.</p>
+<p><b>Относителна величина</b> – отношение на две величини. Видове:</p>
+<table class="t">
+<tr><th class="l">Вид</th><th class="l">Как се смята</th><th class="l">Пример</th></tr>
+<tr><td class="l">на структурата (дял)</td><td class="l">част / цяло × 100</td><td class="l">градското население е 73,7% от всички</td></tr>
+<tr><td class="l">на динамиката (индекс)</td><td class="l">сега / преди × 100</td><td class="l">цената е 108% от миналогодишната (тема 5)</td></tr>
+<tr><td class="l">на сравнението</td><td class="l">А / Б</td><td class="l">БВП на човек в А е 1,4 пъти този в Б</td></tr>
+<tr><td class="l">на интензитета</td><td class="l">явление / среда</td><td class="l">раждания на 1000 души, лекари на 100 000 души, души на км²</td></tr>
+<tr><td class="l">на координацията</td><td class="l">една част / друга част</td><td class="l">на 100 мъже се падат 107 жени</td></tr>
+</table>
+
+<h3>Проценти и процентни пунктове</h3>
+<div class="box def"><span class="ttl">Най-важната разлика за тестовете</span>
+Безработицата е била <b>5%</b>, а сега е <b>6%</b>.<br>
+• Изменението е <b>+1 процентен пункт</b> (6 − 5).<br>
+• Изменението е <b>+20%</b> (6 / 5 = 1,20).<br>
+Процентни пунктове (п.п.) се използват при разлика между <b>два процента</b>. Процент (%) е относителното изменение.</div>
+<div class="box def"><span class="ttl">Изменение в проценти</span>
+<span class="formula">изменение % = (ново − старо) / старо × 100</span><br>
+• Цената е 50 лв., става 60 лв.: +20%. От 60 обратно на 50: −16,7%, <b>не</b> −20%.<br>
+• Два последователни поскъпвания с 10% дават 1,1 × 1,1 = 1,21, т.е. <b>+21%</b>, а не +20%.<br>
+• Поскъпване с 20% и после поевтиняване с 20%: 1,2 × 0,8 = 0,96, т.е. <b>−4%</b>.</div>
+
+<div class="box calc"><span class="ttl">Реши: проценти, пунктове, на 1000 души</span>
+<div class="row"><b style="width:100%">Изменение между две стойности</b><label>Старо <input type="text" class="sm" id="c4r_a" value="96"></label><label>Ново <input type="text" class="sm" id="c4r_b" value="100"></label><button class="b" onclick="calc4r1()">Реши</button></div>
+<div id="c4r1_out" class="out"></div>
+<div class="row"><b style="width:100%">Два процента (например безработица 5,2% и 4,3%)</b><label>Първи % <input type="text" class="sm" id="c4r_p1" value="5,2"></label><label>Втори % <input type="text" class="sm" id="c4r_p2" value="4,3"></label><button class="b" onclick="calc4r2()">Реши</button></div>
+<div id="c4r2_out" class="out"></div>
+<div class="row"><b style="width:100%">Интензитет (на 1 000 души, на 100 000 души, на човек)</b><label>Брой на явлението <input type="text" class="sm" id="c4r_c" value="54000"></label><label>Население <input type="text" class="sm" id="c4r_n" value="6437000"></label><button class="b" onclick="calc4r3()">Реши</button></div>
+<div id="c4r3_out" class="out"></div>
+</div>
+
+<h3>Средни: средна аритметична, медиана, мода</h3>
+<div class="box def"><span class="ttl">Определения</span>
+<b>Средна аритметична</b>: <span class="formula">x̄ = Σx / n</span>. Ако стойностите имат честоти: <span class="formula">x̄ = Σ(x·f) / Σf</span> (претеглена средна).<br>
+<b>Медиана (Me)</b> – стойността в средата на подредения ред. Половината стойности са до нея, половината – от нея нагоре. При четен брой стойности е средата на двете в центъра.<br>
+<b>Мода (Mo)</b> – най-често срещаната стойност. Може да няма мода или да има няколко.</div>
+<p>Пример: месечни заплати в малка фирма (хил. евро): 1,2; 1,3; 1,3; 1,5; 1,6; 1,8; 9,0 (директорът).</p>
+<p>x̄ = 17,7 / 7 ≈ 2,53, Me = 1,5, Mo = 1,3. Средната е повлияна от една много голяма стойност (<b>екстремна стойност</b>), а медианата не е. Затова НСИ често съобщава <b>медианен</b> доход.</p>
+<div class="box def"><span class="ttl">Свойства, които често се питат</span>
+• Ако към всички стойности добавим число <i>c</i>: средна, медиана, мода, квартили <b>също се увеличават с c</b>; σ и размахът <b>не се променят</b>.<br>
+• Ако умножим всички стойности по <i>k</i>: средна, медиана, мода, квартили, σ и размах се умножават по <i>k</i> (σ по |k|).<br>
+• Пример: ако X има мода 4, то 2X + 5 има мода 2·4 + 5 = 13.<br>
+• Сборът от отклоненията от средната е винаги 0: Σ(x − x̄) = 0.<br>
+• Ако увеличим само най-големите стойности, медианата не се мени, а средната расте.<br>
+• Средна на две групи: <span class="formula">x̄ = (n₁·x̄₁ + n₂·x̄₂) / (n₁ + n₂)</span>, <b>не</b> (x̄₁ + x̄₂)/2, освен ако групите са равни.</div>
+
+<h3>Квартили и процентили</h3>
+<p><b>Квартилите</b> делят подредените данни на 4 равни части: Q1 (25%), Q2 = медиана (50%), Q3 (75%). <b>Процентил</b> P<sub>k</sub> е стойността, под която са k% от данните. <b>Децилите</b> делят на 10 части.</p>
+<p>Да си на 90-ия процентил означава, че 90% от останалите имат по-малка (или равна) стойност от твоята – <b>не</b> че имаш 90 точки или 90%.</p>
+<p>Пример: в клас от 50 ученици само 10 са по-високи от Мария. Тогава около 80% са до нейния ръст и тя е около 80-ия процентил.</p>
+<div class="box warn"><span class="ttl">Методите за квартили се различават</span>Има няколко начина за смятане на квартили и те дават малко различни числа при малко данни. Тук се ползва методът на Excel <code>QUARTILE.INC</code> / <code>PERCENTILE.INC</code>: позицията е <span class="formula">1 + (n − 1)·p</span>, а между две стойности се взима пропорционално. В учебника може да видиш и друг метод; при тестовете с избор на отговор разликата обикновено не пречи.</div>
+
+<h3>Разсейване</h3>
+<div class="box def"><span class="ttl">Мерки на разсейване</span>
+<b>Размах</b>: <span class="formula">R = max − min</span><br>
+<b>Междуквартилен размах</b>: <span class="formula">IQR = Q3 − Q1</span> (средните 50% от данните)<br>
+<b>Дисперсия</b>: <span class="formula">σ² = Σ(x − x̄)² / n</span><br>
+<b>Стандартно отклонение</b>: <span class="formula">σ = √σ²</span> – средно колко се отклоняват стойностите от средната, в мерните единици на данните.<br>
+<b>Коефициент на вариация</b>: <span class="formula">V = σ / x̄ × 100%</span> – относително разсейване. С него се сравняват съвкупности с различни мерни единици или с много различни средни. Ориентир: до около 35% съвкупността се смята за еднородна.</div>
+<div class="box warn"><span class="ttl">Делене на n или на n − 1?</span>Когато данните са <b>цялата съвкупност</b>, се дели на <b>n</b> (Excel: <code>STDEV.P</code>). Когато са <b>извадка</b> и искаме да оценим разсейването в цялата съвкупност, се дели на <b>n − 1</b> (Excel: <code>STDEV.S</code>). В учебника за XI клас обикновено се дели на n. В калкулатора по-долу има превключвател.</div>
+
+<h3>Асиметрия (форма на разпределението)</h3>
+<p><b>Симетрично</b> разпределение: средна ≈ медиана ≈ мода. Хистограмата изглежда еднакво от двете страни.</p>
+<p><b>Дясна (положителна) асиметрия</b>: дълга „опашка“ надясно – малко много големи стойности (доходи, цени на жилища). Тогава <b>мода &lt; медиана &lt; средна</b>.</p>
+<p><b>Лява (отрицателна) асиметрия</b>: дълга опашка наляво (оценки на лесен изпит). Тогава <b>средна &lt; медиана &lt; мода</b>.</p>
+<p>Коефициент на асиметрия на Пирсън: <span class="formula">As = 3·(x̄ − Me) / σ</span>. Положителен – дясна асиметрия, отрицателен – лява, около 0 – симетрично.</p>
+<div class="box ex">При симетрично разпределение, ако знаем Q3 и медианата, Q1 се намира огледално: <b>Q1 = 2·Me − Q3</b>.</div>
+
+<div class="box calc"><span class="ttl">Реши: всички показатели за един ред от данни</span>
+<p class="hint">Пример: средна месечна температура (°C) в 12 града.</p>
+<textarea id="c4a_in">2,1 3,4 1,8 0,5 4,2 2,9 3,3 -0,4 1,1 2,7 3,0 5,6</textarea>
+<div class="row">
+<span>Стандартно отклонение:</span>
+<label><input type="radio" name="ddof" value="0" checked> делене на n (съвкупност)</label>
+<label><input type="radio" name="ddof" value="1"> делене на n − 1 (извадка)</label>
+<label>Процентил <input type="text" class="sm" id="c4a_p" value="90"> %</label>
+</div>
+<button class="b" onclick="calc4a()">Реши</button>
+<div id="c4a_out" class="out"></div>
+</div>
+
+<div class="box calc"><span class="ttl">Реши: данни с честоти (претеглена средна)</span>
+<p class="hint">Всеки ред: стойност и честота. Пример: брой членове на домакинството и брой домакинства.</p>
+<textarea id="c4b_in" style="min-height:110px">1 32
+2 45
+3 28
+4 15
+5 6</textarea>
+<button class="b" onclick="calc4b()">Реши</button>
+<div id="c4b_out" class="out"></div>
+</div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<table class="t">
+<tr><th class="l">Показател</th><th class="l">Формула (данни в A2:A21)</th></tr>
+<tr><td class="l">Средна</td><td class="l"><code>=AVERAGE(A2:A21)</code></td></tr>
+<tr><td class="l">Медиана</td><td class="l"><code>=MEDIAN(A2:A21)</code></td></tr>
+<tr><td class="l">Мода</td><td class="l"><code>=MODE.SNGL(A2:A21)</code> (всички моди: <code>=MODE.MULT(A2:A21)</code>)</td></tr>
+<tr><td class="l">Квартили</td><td class="l"><code>=QUARTILE.INC(A2:A21;1)</code>, <code>…;3)</code></td></tr>
+<tr><td class="l">90-и процентил</td><td class="l"><code>=PERCENTILE.INC(A2:A21;0,9)</code></td></tr>
+<tr><td class="l">Размах</td><td class="l"><code>=MAX(A2:A21)-MIN(A2:A21)</code></td></tr>
+<tr><td class="l">σ (делене на n)</td><td class="l"><code>=STDEV.P(A2:A21)</code></td></tr>
+<tr><td class="l">s (делене на n − 1)</td><td class="l"><code>=STDEV.S(A2:A21)</code></td></tr>
+<tr><td class="l">Коефициент на вариация</td><td class="l"><code>=STDEV.P(A2:A21)/AVERAGE(A2:A21)</code>, формат „%“</td></tr>
+<tr><td class="l">Претеглена средна (x в A, f в B)</td><td class="l"><code>=SUMPRODUCT(A2:A6;B2:B6)/SUM(B2:B6)</code></td></tr>
+<tr><td class="l">Изменение в %</td><td class="l"><code>=(B2-A2)/A2</code>, формат „%“</td></tr>
+</table>
+<p class="hint">Excel има и функция <code>SKEW</code>, но тя смята друг коефициент на асиметрия, не този на Пирсън. Знакът (+ или −) обаче е същият.</p></div>
+
+<div class="box task"><span class="ttl">Упражнение: средна, медиана, σ</span><div id="ex4a"></div></div>
+<div class="box task"><span class="ttl">Упражнение: процентни пунктове и проценти</span><div id="ex4b"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span>
+<p><b>Средна, мода, медиана, свойства</b>:</p><div data-ref="31,41,51,69,79,81,99,129"></div>
+<p><b>Квартили и процентили</b>:</p><div data-ref="10,20,30,61,71,89"></div>
+<p><b>Дялове и проценти</b>:</p><div data-ref="83,122,132,142"></div>
+<p><b>Симетрия и асиметрия</b>:</p><div data-ref="119,149"></div>
+</div>
+</section>
+<!-- ================= ТЕМА 5 ================= -->
+<section class="topic" id="t5">
+<h2>5. Динамични редове и индекси</h2>
+<p class="lead">Как се измерва изменението във времето: прираст, индекси, темп, среден темп.</p>
+
+<h3>Динамичен ред</h3>
+<p>Стойностите на един показател, подредени по време: брой нощувки в хотелите по години, цена на тока по месеци, БВП по тримесечия.</p>
+<ul>
+<li><b>Моментен ред</b> – стойност към дата (население към 31.12). Стойностите не се събират.</li>
+<li><b>Интервален ред</b> – стойност за период (раждания за годината). Стойностите могат да се събират (раждания за 3 години).</li>
+</ul>
+
+<h3>Показатели на динамиката</h3>
+<p>Означения: y<sub>t</sub> – стойността в момент t, y<sub>1</sub> – първата (базисна) стойност.</p>
+<table class="t">
+<tr><th class="l">Показател</th><th class="l">Верижен (спрямо предходния период)</th><th class="l">Базисен (спрямо един и същ базисен период)</th></tr>
+<tr><td class="l">Абсолютен прираст</td><td class="l">y<sub>t</sub> − y<sub>t−1</sub></td><td class="l">y<sub>t</sub> − y<sub>1</sub></td></tr>
+<tr><td class="l">Индекс (коефициент на растеж)</td><td class="l">y<sub>t</sub> / y<sub>t−1</sub> × 100</td><td class="l">y<sub>t</sub> / y<sub>1</sub> × 100</td></tr>
+<tr><td class="l">Темп на прираст</td><td class="l">индекс − 100</td><td class="l">индекс − 100</td></tr>
+</table>
+<div class="box def"><span class="ttl">Връзки, които спестяват време</span>
+• Базисният индекс е <b>произведение</b> на верижните (в коефициенти): 1,05 × 1,10 = 1,155, т.е. +15,5%.<br>
+• Верижният индекс е частно на два съседни базисни: 120% / 110% = 1,0909, т.е. +9,1%.<br>
+• Сборът на верижните абсолютни прирасти е равен на базисния прираст.<br>
+• <b>Среден темп на растеж</b> (средногодишно): <span class="formula">k̄ = (y<sub>n</sub> / y<sub>1</sub>)<sup>1/(n−1)</sup></span>, където n е броят години в реда. Това е <b>геометрична</b> средна, не аритметична.</div>
+<div class="box ex"><span class="ttl">Пример</span>Цената на тока за домакинства е 0,20 лв./kWh през 2022 г. и 0,23 лв./kWh през 2025 г. Базисен индекс: 0,23/0,20 = 1,15 (+15%). Средногодишен темп: 1,15<sup>1/3</sup> ≈ 1,0477, т.е. около <b>+4,8% на година</b> (а не 15/3 = 5%).</div>
+
+<h3>Индекс на потребителските цени (инфлация)</h3>
+<p>НСИ публикува ИПЦ в няколко вида:</p>
+<ul>
+<li><b>спрямо предходния месец</b> – месечна инфлация;</li>
+<li><b>спрямо същия месец на предходната година</b> – годишна инфлация;</li>
+<li><b>от началото на годината</b> – спрямо декември на миналата година;</li>
+<li><b>средногодишна</b> – последните 12 месеца спрямо предходните 12.</li>
+</ul>
+<p>В ЕС се използва и <b>ХИПЦ</b> (хармонизиран ИПЦ), за да са сравними държавите. Ако цените са нараснали с 3% за година, а заплатите с 8%, <b>реалното</b> увеличение на заплатите е 1,08 / 1,03 − 1 ≈ 4,9%.</p>
+
+<div class="box calc"><span class="ttl">Реши: динамичен ред</span>
+<p class="hint">Всеки ред: период и стойност. Пример: нощувки в местата за настаняване в една област (хил.).</p>
+<textarea id="c5_in" style="min-height:130px">2020 612
+2021 845
+2022 1120
+2023 1188
+2024 1250
+2025 1301</textarea>
+<button class="b" onclick="calc5()">Реши</button>
+<div id="c5_out" class="out"></div>
+</div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<p>Години в A2:A7, стойности в B2:B7:</p>
+<ul style="margin:0;padding-left:18px">
+<li>Верижен прираст (в C3, после копирай надолу): <code>=B3-B2</code></li>
+<li>Верижен индекс в %: <code>=B3/B2</code>, формат „%“</li>
+<li>Базисен индекс (база 2020): <code>=B3/$B$2</code> – знакът $ заключва базата</li>
+<li>Темп на прираст: <code>=B3/B2-1</code></li>
+<li>Среден темп на растеж: <code>=(B7/B2)^(1/(COUNT(B2:B7)-1))</code></li>
+</ul></div>
+
+<div class="box task"><span class="ttl">Упражнение</span><div id="ex5"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span>
+<p><b>Изменение на цени, разходи, продажби</b>:</p><div data-ref="32,42,52,65,75,85,92,102,112"></div>
+<p><b>ИПЦ: месечна и годишна вариация</b>:</p><div data-ref="113"></div>
+</div>
+</section>
+<!-- ================= ТЕМА 6 ================= -->
+<section class="topic" id="t6">
+<h2>6. Вероятности</h2>
+<p class="lead">Най-голямата тема в сборника: около една трета от задачите. Класическа вероятност, комбинаторика, събития и диаграми на Вен, условна вероятност и Бейс, биномно разпределение.</p>
+
+<h3>Класическа вероятност</h3>
+<div class="box def"><span class="ttl">Определение</span>
+<span class="formula">P(A) = брой благоприятни случаи / брой всички равновъзможни случаи</span><br>
+0 ≤ P(A) ≤ 1. Противоположното събитие „не А“: <span class="formula">P(Ā) = 1 − P(A)</span>.</div>
+<div class="box ex"><span class="ttl">Пример</span>В кутия има 5 бели и 3 червени топки. Вадим 2 без връщане. P(двете са бели) = 5/8 · 4/7 = 20/56 ≈ 0,357.</div>
+<div class="box def"><span class="ttl">Трикът „поне едно“</span>
+P(поне едно) = 1 − P(нито едно).<br>Пример: два независими датчика сработват с вероятности 0,9 и 0,8. P(поне един сработи) = 1 − 0,1·0,2 = 0,98.</div>
+
+<h3>Комбинаторика: по колко начина?</h3>
+<table class="t">
+<tr><th class="l">Въпрос</th><th class="l">Формула</th><th class="l">Пример</th></tr>
+<tr><td class="l">Подреждане на всички n различни</td><td class="l">n! = 1·2·…·n</td><td class="l">5 книги на рафт: 5! = 120</td></tr>
+<tr><td class="l">Избор на k от n, <b>редът има значение</b> (вариации)</td><td class="l">V = n!/(n−k)!</td><td class="l">златен, сребърен, бронзов медал от 8 отбора: 8·7·6 = 336</td></tr>
+<tr><td class="l">Избор на k от n, <b>редът няма значение</b> (комбинации)</td><td class="l">C = n!/(k!(n−k)!)</td><td class="l">3 души в комисия от 8: C(8,3) = 56</td></tr>
+<tr><td class="l">Подреждане с повтарящи се елементи</td><td class="l">n!/(n₁!·n₂!·…)</td><td class="l">буквите на „ТАТА“: 4!/(2!·2!) = 6</td></tr>
+</table>
+<div class="box ex"><span class="ttl">Пример от тип „думата от карти“</span>Буквите на думата ПАЗАР са на карти, разбъркани случайно. Каква е вероятността да се подредят точно като „ПАЗАР“? Всички различни подреждания: 5!/2! = 60 (буквата А е два пъти). Само едно е вярното: P = 1/60.</div>
+
+<div class="box calc"><span class="ttl">Реши: n!, вариации, комбинации</span>
+<div class="row"><label>n <input type="text" class="sm" id="c6c_n" value="8"></label><label>k <input type="text" class="sm" id="c6c_k" value="3"></label><button class="b" onclick="calc6c()">Реши</button></div>
+<div id="c6c_out" class="out"></div></div>
+
+<h3>Събития, сечение, обединение, диаграма на Вен</h3>
+<div class="box def"><span class="ttl">Правила</span>
+<b>Обединение</b> (А или Б, или и двете): <span class="formula">P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</span><br>
+<b>Несъвместими</b> събития (не могат да станат заедно): P(A ∩ B) = 0.<br>
+<b>Независими</b> събития (едното не влияе на другото): <span class="formula">P(A ∩ B) = P(A) · P(B)</span>.<br>
+Несъвместими и независими са <b>различни</b> неща. Две несъвместими събития с ненулеви вероятности са винаги <b>зависими</b>: ако едното стане, другото със сигурност не става.</div>
+<div class="box calc"><span class="ttl">Реши: две събития</span>
+<div class="row"><label>P(A) <input type="text" class="sm" id="c6e_a" value="0,6"></label><label>P(B) <input type="text" class="sm" id="c6e_b" value="0,5"></label><label>P(A ∩ B) <input type="text" class="sm" id="c6e_ab" value="0,3"></label><button class="b" onclick="calc6e()">Реши</button></div>
+<div id="c6e_out" class="out"></div></div>
+
+<h3>Условна вероятност</h3>
+<div class="box def"><span class="ttl">Определение</span>
+<span class="formula">P(A | B) = P(A ∩ B) / P(B)</span> – вероятността за А, <b>ако знаем</b>, че Б се е случило.<br>
+В кръстосана таблица това е процентът „по ред“ или „по колона“ (тема 3).</div>
+
+<h3>Пълна вероятност и формула на Бейс</h3>
+<p>Тези задачи изглеждат трудни, но се решават лесно с <b>таблица от 1000 души</b> (или 1000 продукта). Не е нужна формулата.</p>
+<div class="box ex"><span class="ttl">Пример: магазин и двама доставчици</span>
+<p>Магазин купува 60% от стоката от доставчик А и 40% от доставчик Б. Дефектни са 2% от стоката на А и 5% от стоката на Б. Взимаме случаен дефектен продукт. Каква е вероятността да е от А?</p>
+<p><b>Стъпка 1.</b> Представи си 1000 продукта: 600 от А и 400 от Б.</p>
+<p><b>Стъпка 2.</b> Дефектни: от А 2% от 600 = 12; от Б 5% от 400 = 20. Общо дефектни: 32.</p>
+<table class="t"><tr><th></th><th>Дефектни</th><th>Изправни</th><th>Общо</th></tr><tr><td class="l">А</td><td>12</td><td>588</td><td>600</td></tr><tr><td class="l">Б</td><td>20</td><td>380</td><td>400</td></tr><tr><td class="l">Общо</td><td>32</td><td>968</td><td>1000</td></tr></table>
+<p><b>Стъпка 3.</b> P(дефектен) = 32/1000 = 0,032 – това е <b>пълната вероятност</b>.</p>
+<p><b>Стъпка 4.</b> P(от А | дефектен) = 12/32 = 0,375 – това е <b>формулата на Бейс</b>.</p></div>
+<div class="box def"><span class="ttl">Същото с формули</span>
+Пълна вероятност: <span class="formula">P(D) = P(A)·P(D|A) + P(B)·P(D|B)</span><br>
+Бейс: <span class="formula">P(A|D) = P(A)·P(D|A) / P(D)</span></div>
+<div class="box warn"><span class="ttl">Капанът с медицинските тестове</span>Тест открива болест в 99% от болните, но дава и 5% фалшиви положителни резултати при здравите. Ако болни са 1% от хората, то при положителен тест вероятността човек да е болен е само около <b>17%</b>: от 1000 души 10 са болни (≈10 положителни), а от 990 здрави ≈50 са фалшиво положителни. 10/(10+50) ≈ 0,17.</div>
+
+<div class="box calc"><span class="ttl">Реши: пълна вероятност и Бейс (таблица от 1000)</span>
+<p class="hint">Групите могат да са 2 или 3 (доставчици, партии, региони). Дяловете на групите трябва да дават 100%. Попълни процентите.</p>
+<table class="t">
+<tr><th class="l">Група</th><th>Дял на групата, %</th><th>% със събитието D в групата</th></tr>
+<tr><td><input type="text" id="c6b_n1" value="А" class="sm"></td><td><input type="text" class="sm" id="c6b_p1" value="60"></td><td><input type="text" class="sm" id="c6b_q1" value="2"></td></tr>
+<tr><td><input type="text" id="c6b_n2" value="Б" class="sm"></td><td><input type="text" class="sm" id="c6b_p2" value="40"></td><td><input type="text" class="sm" id="c6b_q2" value="5"></td></tr>
+<tr><td><input type="text" id="c6b_n3" value="" class="sm" placeholder="(празно)"></td><td><input type="text" class="sm" id="c6b_p3"></td><td><input type="text" class="sm" id="c6b_q3"></td></tr>
+</table>
+<button class="b" onclick="calc6b()">Реши</button>
+<div id="c6b_out" class="out"></div></div>
+
+<h3>Биномно разпределение</h3>
+<p>Повтаряме един и същ опит n пъти независимо. Всеки път има „успех“ с вероятност p. Колко е вероятността да има точно k успеха?</p>
+<div class="box def"><span class="ttl">Формула</span>
+<span class="formula">P(X = k) = C(n,k) · p<sup>k</sup> · (1 − p)<sup>n−k</sup></span><br>
+Средно очакван брой успехи: <span class="formula">E(X) = n·p</span>, стандартно отклонение: <span class="formula">σ = √(n·p·(1−p))</span>.</div>
+<div class="box ex"><span class="ttl">Пример</span>15% от шофьорите карат без колан. Спираме 5 коли. P(точно 2 без колан) = C(5,2)·0,15²·0,85³ = 10·0,0225·0,614 ≈ 0,138.<br>
+P(поне 1 без колан) = 1 − 0,85⁵ ≈ 1 − 0,444 = 0,556.</div>
+<div class="box ex"><span class="ttl">Пример: отговаряне наслуки</span>Тест от 10 въпроса, по 4 отговора. Ако отговаряш наслуки, p = 0,25. P(точно 5 верни) = C(10,5)·0,25⁵·0,75⁵ ≈ 0,058. Очакван брой верни: 10·0,25 = 2,5. С наказанието от олимпиадата: 2,5·1 − 7,5·0,33 ≈ 0. <b>Отговорът наслуки средно носи 0 точки.</b></div>
+
+<div class="box calc"><span class="ttl">Реши: биномно разпределение</span>
+<div class="row"><label>n (опити) <input type="text" class="sm" id="c6n_n" value="10"></label><label>p (успех) <input type="text" class="sm" id="c6n_p" value="0,25"></label><label>k <input type="text" class="sm" id="c6n_k" value="5"></label><button class="b" onclick="calc6n()">Реши</button></div>
+<div id="c6n_out" class="out"></div></div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<ul style="margin:0;padding-left:18px">
+<li>n!: <code>=FACT(5)</code></li>
+<li>Комбинации C(8,3): <code>=COMBIN(8;3)</code></li>
+<li>Вариации V(8,3): <code>=PERMUT(8;3)</code></li>
+<li>P(X = k): <code>=BINOM.DIST(k;n;p;FALSE)</code>, напр. <code>=BINOM.DIST(2;5;0,15;FALSE)</code></li>
+<li>P(X ≤ k): <code>=BINOM.DIST(k;n;p;TRUE)</code></li>
+<li>P(X ≥ k): <code>=1-BINOM.DIST(k-1;n;p;TRUE)</code></li>
+</ul></div>
+
+<div class="box task"><span class="ttl">Упражнение: Бейс</span><div id="ex6a"></div></div>
+<div class="box task"><span class="ttl">Упражнение: биномно разпределение</span><div id="ex6b"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span>
+<p><b>Условна вероятност, пълна вероятност, Бейс</b>:</p><div data-ref="2,8,12,18,22,29,38,48,58,68,78,88,126,128,135,136,138,146"></div>
+<p><b>Комбинаторика и биномно разпределение</b>:</p><div data-ref="6,21,28,33,34,40,43,47,50,53,60,62,98,108,118,141,148"></div>
+<p><b>Класически вероятности, независимост</b>:</p><div data-ref="7,17,27,44,54,64,72,84,91,95,101,111,115,121,125,131,145"></div>
+<p><b>Диаграма на Вен</b>:</p><div data-ref="105"></div>
+</div>
+</section>
+<!-- ================= ТЕМА 7 ================= -->
+<section class="topic" id="t7">
+<h2>7. Нормално разпределение</h2>
+<p class="lead">Около 16% от задачите в сборника. Решават се с една формула (z) и таблица или Excel.</p>
+
+<h3>Какво е нормално разпределение</h3>
+<p>Много признаци се разпределят като „камбана“: ръст, тегло на пакетирани продукти, грешка при измерване, време за изпит. Повечето стойности са около средната, а колкото по-далеч от нея, толкова по-рядко.</p>
+<p>Записва се <b>X ~ N(μ; σ)</b>: средна μ (мю) и стандартно отклонение σ (сигма). Кривата е <b>симетрична</b> около μ, а средна = медиана = мода.</p>
+<div id="g7_demo"></div>
+<div class="box def"><span class="ttl">Правилото 68 – 95 – 99,7</span>
+• между μ − σ и μ + σ са около <b>68%</b> от стойностите;<br>
+• между μ − 2σ и μ + 2σ – около <b>95%</b> (по-точно 95% са между μ ± 1,96σ);<br>
+• между μ − 3σ и μ + 3σ – около <b>99,7%</b>.</div>
+
+<h3>Стандартизиране: z-стойност</h3>
+<div class="box def"><span class="ttl">Формула</span>
+<span class="formula">z = (x − μ) / σ</span> – колко стандартни отклонения е x над (или под) средната.<br>
+След това вероятността се намира от таблицата на <b>Φ(z) = P(Z &lt; z)</b>.</div>
+<table class="t">
+<tr><th class="l">Търсим</th><th class="l">Смята се</th></tr>
+<tr><td class="l">P(X &lt; x)</td><td class="l">Φ(z)</td></tr>
+<tr><td class="l">P(X &gt; x)</td><td class="l">1 − Φ(z)</td></tr>
+<tr><td class="l">P(a &lt; X &lt; b)</td><td class="l">Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)</td></tr>
+<tr><td class="l">Φ(−z)</td><td class="l">1 − Φ(z) (заради симетрията)</td></tr>
+</table>
+<div class="box ex"><span class="ttl">Пример 1: колко са над границата</span>Теглото на пакет захар е N(1000 г; 8 г). Колко от пакетите са под 990 г?<br>
+z = (990 − 1000)/8 = −1,25. P = Φ(−1,25) = 1 − Φ(1,25) = 1 − 0,8944 = <b>0,1056</b>, т.е. около 10,6% от пакетите.</div>
+<div class="box ex"><span class="ttl">Пример 2: обратна задача</span>Времето за обслужване на клиент е N(12 мин; 3 мин). Под колко минути са най-бързите 5%?<br>
+Търсим z, за което Φ(z) = 0,05. От таблицата Φ(1,645) = 0,95, значи z = −1,645. x = μ + z·σ = 12 − 1,645·3 ≈ <b>7,07 мин</b>.</div>
+<div class="box ex"><span class="ttl">Пример 3: търсим средната</span>Знаем, че σ = 5 и 84,13% от стойностите са под 60. Φ(z) = 0,8413 дава z = 1. Тогава 60 = μ + 1·5 и <b>μ = 55</b>.</div>
+<div class="box warn"><span class="ttl">Запомни тези z</span>
+Φ(1) = 0,8413 · Φ(1,28) ≈ 0,90 · Φ(1,645) ≈ 0,95 · Φ(1,96) = 0,975 · Φ(2) = 0,9772 · Φ(2,33) ≈ 0,99 · Φ(2,576) ≈ 0,995</div>
+
+<div class="box calc"><span class="ttl">Реши: вероятност при нормално разпределение</span>
+<div class="row"><label>μ <input type="text" class="sm" id="c7_m" value="1000"></label><label>σ <input type="text" class="sm" id="c7_s" value="8"></label></div>
+<div class="row"><label>от a <input type="text" class="sm" id="c7_a" placeholder="−∞ (празно)"></label><label>до b <input type="text" class="sm" id="c7_b" value="990"></label><span class="hint">Празно поле = без граница.</span></div>
+<button class="b" onclick="calc7()">Реши</button>
+<div id="c7_out" class="out"></div></div>
+
+<div class="box calc"><span class="ttl">Реши: обратна задача (дадена вероятност, търсим стойност)</span>
+<div class="row"><label>μ <input type="text" class="sm" id="c7i_m" value="12"></label><label>σ <input type="text" class="sm" id="c7i_s" value="3"></label><label>P(X &lt; x) = <input type="text" class="sm" id="c7i_p" value="0,05"></label><button class="b" onclick="calc7i()">Реши</button></div>
+<div id="c7i_out" class="out"></div></div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<ul style="margin:0;padding-left:18px">
+<li>P(X &lt; x): <code>=NORM.DIST(x;μ;σ;TRUE)</code>, напр. <code>=NORM.DIST(990;1000;8;TRUE)</code></li>
+<li>P(X &gt; x): <code>=1-NORM.DIST(x;μ;σ;TRUE)</code></li>
+<li>P(a &lt; X &lt; b): <code>=NORM.DIST(b;μ;σ;TRUE)-NORM.DIST(a;μ;σ;TRUE)</code></li>
+<li>Обратна задача: <code>=NORM.INV(p;μ;σ)</code>, напр. <code>=NORM.INV(0,05;12;3)</code></li>
+<li>Φ(z): <code>=NORM.S.DIST(z;TRUE)</code>, обратно z: <code>=NORM.S.INV(p)</code></li>
+</ul></div>
+
+<h3>Таблица на Φ(z) = P(Z &lt; z)</h3>
+<p class="hint">Редът дава z до първия знак след запетаята, колоната – втория. Пример: Φ(1,25) е на ред 1,2, колона 0,05. За отрицателно z: Φ(−z) = 1 − Φ(z).</p>
+<div id="phiTable" style="overflow-x:auto"></div>
+
+<div class="box task"><span class="ttl">Упражнение</span><div id="ex7"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span><div data-ref="4,9,14,19,24,36,46,56,66,76,80,82,86,94,100,104,110,114,124,130,134,140,144,150"></div></div>
+</section>
+<!-- ================= ТЕМА 8 ================= -->
+<section class="topic" id="t8">
+<h2>8. Корелация и регресия</h2>
+<p class="lead">Има ли връзка между два числови признака, колко е силна и как да предвидим едното по другото.</p>
+
+<h3>Диаграма на разсейване</h3>
+<p>Всяка точка е една единица: например една област с x = среден доход и y = разходи за храна. По облака точки се вижда:</p>
+<ul>
+<li><b>положителна връзка</b> – точките вървят нагоре надясно (по-висок доход → повече разходи);</li>
+<li><b>отрицателна връзка</b> – надолу надясно (по-висока цена → по-малко продадени бройки);</li>
+<li><b>няма линейна връзка</b> – облак без посока, или крива (тогава r може да е близо до 0, въпреки че връзка има).</li>
+</ul>
+
+<h3>Коефициент на корелация r (на Пирсън)</h3>
+<div class="box def"><span class="ttl">Какво показва r</span>
+−1 ≤ r ≤ 1. Знакът е посоката на връзката, а |r| – силата ѝ.<br>
+Ориентир: |r| &lt; 0,3 слаба · 0,3–0,7 умерена · &gt; 0,7 силна. r = ±1 – всички точки са на една права.<br>
+<span class="formula">r = cov(x,y) / (σ<sub>x</sub>·σ<sub>y</sub>)</span>, където <span class="formula">cov(x,y) = Σ(x − x̄)(y − ȳ) / n</span>.</div>
+<div class="box warn"><span class="ttl">Корелация не означава причина</span>
+Продажбите на сладолед и броят на удавяния растат заедно, но причината е третият фактор – горещото време. Също:
+<ul style="margin:0;padding-left:18px">
+<li>r не се променя, ако единият признак се смени с линейно преобразувание с положителен множител (сантиметри → метри, лева → евро);</li>
+<li>r = 0 означава, че няма <b>линейна</b> връзка, не че няма никаква;</li>
+<li>независими признаци имат r = 0, но обратното не винаги е вярно;</li>
+<li>една отдалечена точка може силно да промени r.</li>
+</ul></div>
+
+<h3>Регресионни прави</h3>
+<p>Регресионната права дава най-доброто линейно предвиждане. Има <b>две</b> различни прави:</p>
+<div class="box def"><span class="ttl">Двете прави</span>
+<b>y спрямо x</b> (предвиждаме y по x): <span class="formula">y − ȳ = b<sub>yx</sub>·(x − x̄)</span>, където <span class="formula">b<sub>yx</sub> = r·σ<sub>y</sub>/σ<sub>x</sub></span><br>
+<b>x спрямо y</b> (предвиждаме x по y): <span class="formula">x − x̄ = b<sub>xy</sub>·(y − ȳ)</span>, където <span class="formula">b<sub>xy</sub> = r·σ<sub>x</sub>/σ<sub>y</sub></span></div>
+<div class="box def"><span class="ttl">Свойства, които сборникът проверява много често</span>
+1. И двете прави минават през точката <b>(x̄; ȳ)</b>. Пресечната им точка дава средните.<br>
+2. <span class="formula">r² = b<sub>yx</sub>·b<sub>xy</sub></span>, а знакът на r е общият знак на двата коефициента.<br>
+3. Двата коефициента имат <b>еднакъв знак</b> и произведението им е <b>най-много 1</b>. Това показва коя права коя е.<br>
+4. <b>Коефициент на детерминация</b> R² = r²: каква част от разсейването на y се обяснява с x. При r = 0,8 това е 64%.<br>
+5. Ако r = ±1, двете прави съвпадат. Ако r = 0, те са перпендикулярни (успоредни на осите).</div>
+<div class="box ex"><span class="ttl">Пример: коя права коя е?</span>
+Дадени са правите <b>y = x/4</b> и <b>x = 3y</b>.<br>
+Вариант 1: y = x/4 е „y спрямо x“ (b<sub>yx</sub> = 0,25), а x = 3y е „x спрямо y“ (b<sub>xy</sub> = 3). Произведение 0,75 ≤ 1 – възможно. r = √0,75 ≈ 0,866.<br>
+Вариант 2: от x = 3y като „y спрямо x“ имаме y = x/3 (b<sub>yx</sub> = 1/3), а от y = x/4 като „x спрямо y“ имаме x = 4y (b<sub>xy</sub> = 4). Произведение 4/3 &gt; 1 – <b>невъзможно</b>. Значи е вярен вариант 1.</div>
+<div class="box ex"><span class="ttl">Пример: права от r и средните</span>
+x̄ = 4, ȳ = −9, σ<sub>x</sub> = 2, σ<sub>y</sub> = 3, r = 0,6. Тогава b<sub>yx</sub> = 0,6·3/2 = 0,9 и правата y спрямо x е y + 9 = 0,9(x − 4), т.е. <b>y = 0,9x − 12,6</b>.</div>
+
+<div class="box calc"><span class="ttl">Реши: корелация и регресия от данни</span>
+<p class="hint">Всеки ред: x и y. Пример: среден месечен доход на човек (стотици лв.) и разходи за храна (стотици лв.) в 8 области.</p>
+<textarea id="c8_in" style="min-height:150px">10 3,1
+12 3,4
+13 3,3
+15 3,9
+16 4,0
+18 4,2
+21 4,8
+24 5,1</textarea>
+<div class="row"><label>Предвиди y за x = <input type="text" class="sm" id="c8_x0" value="20"></label></div>
+<button class="b" onclick="calc8()">Реши</button>
+<div id="c8_out" class="out"></div></div>
+
+<div class="box calc"><span class="ttl">Реши: прави от готови показатели</span>
+<div class="row"><label>x̄ <input type="text" class="sm" id="c8s_mx" value="4"></label><label>ȳ <input type="text" class="sm" id="c8s_my" value="-9"></label><label>σ<sub>x</sub> <input type="text" class="sm" id="c8s_sx" value="2"></label><label>σ<sub>y</sub> <input type="text" class="sm" id="c8s_sy" value="3"></label><label>r <input type="text" class="sm" id="c8s_r" value="0,6"></label><button class="b" onclick="calc8s()">Реши</button></div>
+<div id="c8s_out" class="out"></div>
+<div class="row"><b style="width:100%">От двата регресионни коефициента към r</b><label>b<sub>yx</sub> <input type="text" class="sm" id="c8k_a" value="0,25"></label><label>b<sub>xy</sub> <input type="text" class="sm" id="c8k_b" value="3"></label><button class="b" onclick="calc8k()">Реши</button></div>
+<div id="c8k_out" class="out"></div></div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<p>x в A2:A9, y в B2:B9:</p>
+<ul style="margin:0;padding-left:18px">
+<li>r: <code>=CORREL(A2:A9;B2:B9)</code></li>
+<li>Наклон b<sub>yx</sub>: <code>=SLOPE(B2:B9;A2:A9)</code> (първо y, после x!)</li>
+<li>Свободен член: <code>=INTERCEPT(B2:B9;A2:A9)</code></li>
+<li>R²: <code>=RSQ(B2:B9;A2:A9)</code></li>
+<li>Предвиждане за x = 20: <code>=FORECAST.LINEAR(20;B2:B9;A2:A9)</code></li>
+<li>Графика: Insert → Chart → Scatter; после десен бутон върху точките → <b>Add Trendline</b> → отметни „Display equation“ и „Display R-squared“.</li>
+</ul></div>
+
+<div class="box task"><span class="ttl">Упражнение</span><div id="ex8"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span><div data-ref="3,13,23,39,49,59,67,74,77,87,97,107,109,117,127,137,139,147"></div></div>
+</section>
+<!-- ================= ТЕМА 9 ================= -->
+<section class="topic" id="t9">
+<h2>9. Извадки, доверителни интервали, хипотези</h2>
+<p class="lead">Как от 1 000 анкетирани се казва нещо за 6 милиона души и колко сигурно е това.</p>
+
+<h3>Извадка</h3>
+<div class="box def"><span class="ttl">Понятия</span>
+<b>Генерална съвкупност</b> – всички, за които искаме да знаем (всички домакинства в България).<br>
+<b>Извадка</b> – частта, която наблюдаваме. Обемът ѝ се бележи с <i>n</i>.<br>
+<b>Параметър</b> – число за генералната съвкупност (μ, σ, p). Обикновено е неизвестно.<br>
+<b>Оценка</b> – числото от извадката (x̄, s, дял p̂), с което оценяваме параметъра.</div>
+<table class="t">
+<tr><th class="l">Вид извадка</th><th class="l">Как се избира</th></tr>
+<tr><td class="l">Проста случайна</td><td class="l">всеки има еднакъв шанс (жребий, случайни числа)</td></tr>
+<tr><td class="l">Систематична</td><td class="l">всеки k-ти от списък</td></tr>
+<tr><td class="l">Стратифицирана (районирана)</td><td class="l">съвкупността се дели на групи (области, възрасти) и от всяка се взима случайна част</td></tr>
+<tr><td class="l">Гнездова (клъстерна)</td><td class="l">избират се цели групи (училища, населени места)</td></tr>
+</table>
+<div class="box warn"><span class="ttl">Изместена (неслучайна) извадка</span>Анкета само в интернет, само в един град или само сред хората, които сами пожелаят да отговорят, не представя всички. По-голям обем <b>не поправя</b> изместването.</div>
+
+<h3>Точкова и интервална оценка</h3>
+<p><b>Точкова оценка</b> – едно число: „средният разход е 420 евро“. <b>Интервална оценка</b> (доверителен интервал) – „с 95% увереност средният разход е между 405 и 435 евро“.</p>
+<div class="box def"><span class="ttl">Доверителен интервал за средна</span>
+<span class="formula">x̄ ± z · σ / √n</span><br>
+z зависи от нивото на доверие: <b>90% → 1,645 · 95% → 1,96 · 99% → 2,576</b>.<br>
+Половината от ширината, <span class="formula">Δ = z·σ/√n</span>, се нарича <b>пределна грешка</b>.</div>
+<div class="box def"><span class="ttl">Доверителен интервал за дял (процент)</span>
+<span class="formula">p̂ ± z · √(p̂(1 − p̂) / n)</span></div>
+<div class="box def"><span class="ttl">Какво прави интервала по-тесен или по-широк</span>
+• По-голям обем n → по-тесен интервал. За 2 пъти по-тесен е нужен <b>4 пъти</b> по-голям обем.<br>
+• По-високо ниво на доверие (99% вместо 95%) → <b>по-широк</b> интервал.<br>
+• По-голямо разсейване σ → по-широк интервал.<br>
+• Средата на интервала е точковата оценка x̄.</div>
+<div class="box warn"><span class="ttl">Как се казва правилно</span>„С 95% доверие μ е в интервала“ означава: ако повторим изследването много пъти, около 95% от построените така интервали ще съдържат истинската μ. <b>Не</b> означава, че 95% от хората са в този интервал.</div>
+
+<div class="box calc"><span class="ttl">Реши: доверителен интервал</span>
+<div class="row"><b style="width:100%">За средна</b><label>x̄ <input type="text" class="sm" id="c9m_x" value="420"></label><label>σ (или s) <input type="text" class="sm" id="c9m_s" value="90"></label><label>n <input type="text" class="sm" id="c9m_n" value="144"></label><label>Доверие <select id="c9m_c"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label><button class="b" onclick="calc9m()">Реши</button></div>
+<div id="c9m_out" class="out"></div>
+<div class="row"><b style="width:100%">За дял</b><label>Брой „да“ <input type="text" class="sm" id="c9p_k" value="312"></label><label>n <input type="text" class="sm" id="c9p_n" value="800"></label><label>Доверие <select id="c9p_c"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label><button class="b" onclick="calc9p()">Реши</button></div>
+<div id="c9p_out" class="out"></div></div>
+
+<h3>Колко голяма да е извадката?</h3>
+<div class="box def"><span class="ttl">Обем на извадката</span>
+За средна с допустима грешка Δ: <span class="formula">n = (z·σ / Δ)²</span>, закръглено <b>нагоре</b>.<br>
+За дял: <span class="formula">n = z²·p(1 − p) / Δ²</span>. Ако нямаме представа за p, взимаме p = 0,5 (най-големия възможен обем).</div>
+<div class="box ex"><span class="ttl">Пример</span>Колко скутера трябва да изпитаме, за да оценим средния пробег с грешка до 2 км при 95% доверие, ако σ = 10 км? n = (1,96·10/2)² = 9,8² = 96,04 → <b>97</b> скутера.</div>
+<div class="box calc"><span class="ttl">Реши: обем на извадката</span>
+<div class="row"><label>За <select id="c9n_t"><option value="m">средна</option><option value="p">дял</option></select></label><label>σ или очакван дял p <input type="text" class="sm" id="c9n_s" value="10"></label><label>Допустима грешка Δ <input type="text" class="sm" id="c9n_e" value="2"></label><label>Доверие <select id="c9n_c"><option value="0.90">90%</option><option value="0.95" selected>95%</option><option value="0.99">99%</option></select></label><button class="b" onclick="calc9n()">Реши</button></div>
+<p class="hint">При дял въведи p и Δ като десетични дроби (0,5 и 0,03) или в проценти (50 и 3).</p>
+<div id="c9n_out" class="out"></div></div>
+
+<h3>Проверка на хипотези и грешки</h3>
+<p><b>Нулевата хипотеза H₀</b> е „нищо особено“: новото лекарство не е по-добро, монетата е честна. <b>Алтернативната H₁</b> е това, което искаме да докажем. Решаваме по данните дали да отхвърлим H₀.</p>
+<table class="t">
+<tr><th></th><th>H₀ е вярна в действителност</th><th>H₀ не е вярна в действителност</th></tr>
+<tr><td class="l"><b>Отхвърляме H₀</b></td><td class="l" style="background:var(--bad-soft)"><b>Грешка от I род</b> (α) – „фалшива тревога“</td><td class="l" style="background:var(--ok-soft)">вярно решение</td></tr>
+<tr><td class="l"><b>Не отхвърляме H₀</b></td><td class="l" style="background:var(--ok-soft)">вярно решение</td><td class="l" style="background:var(--bad-soft)"><b>Грешка от II род</b> (β) – „пропусната находка“</td></tr>
+</table>
+<div class="box def"><span class="ttl">Запомни</span>
+• <b>Ниво на значимост α</b> (обикновено 5%) е допустимата вероятност за грешка от I род.<br>
+• Ако намалим α (станем по-строги), расте вероятността за грешка от II род, при същия обем n.<br>
+• По-голям обем на извадката намалява и двете грешки.<br>
+• Пример: съдът осъжда невинен – грешка от I род (H₀: „невинен“). Съдът оправдава виновен – грешка от II род.<br>
+• „Не отхвърляме H₀“ не значи „доказахме H₀“, а само че данните не стигат, за да я отхвърлим.</div>
+
+<div class="box xl"><span class="ttl">Excel / Google Sheets</span>
+<ul style="margin:0;padding-left:18px">
+<li>Пределна грешка за средна при 95%: <code>=CONFIDENCE.NORM(0,05;σ;n)</code>, напр. <code>=CONFIDENCE.NORM(0,05;90;144)</code></li>
+<li>Интервал: <code>=x̄-CONFIDENCE.NORM(…)</code> и <code>=x̄+CONFIDENCE.NORM(…)</code></li>
+<li>z за ниво на доверие 95%: <code>=NORM.S.INV(0,975)</code></li>
+<li>Обем на извадката: <code>=ROUNDUP((NORM.S.INV(0,975)*10/2)^2;0)</code></li>
+</ul></div>
+
+<div class="box task"><span class="ttl">Упражнение</span><div id="ex9"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span>
+<p><b>Доверителни интервали, обем на извадката, точкова оценка</b>:</p><div data-ref="26,37,70,80,90,120"></div>
+<p><b>Грешки от I и II род</b>:</p><div data-ref="16"></div></div>
+</section>
+<!-- ================= ТЕМА 10 ================= -->
+<section class="topic" id="t10">
+<h2>10. Как се работи с данните на НСИ и Евростат (Тест 2)</h2>
+<p class="lead">В Тест 2 въпросите са от типа „Колко е било…? Коя област е първа по…?“. Отговорът се търси на живо в сайтовете, затова тук се учи къде е какво, а не готови числа.</p>
+
+<div class="box warn"><span class="ttl">Защо не учим отговорите от сборника</span>Разделът „Използване на официални източници“ в сборника на НСИ (120 въпроса) е с данни от 2012–2020 г. Данните се преразглеждат и обновяват, затова старите отговори не важат. Тези въпроси обаче са отлично упражнение: опитай се да намериш отговора на сайта и засечи колко време ти отнема.</div>
+
+<h3>Къде е какво</h3>
+<table class="t">
+<tr><th class="l">Сайт</th><th class="l">За какво</th></tr>
+<tr><td class="l"><a href="https://www.nsi.bg/" target="_blank" rel="noopener">nsi.bg</a></td><td class="l">Начална страница на НСИ: раздел <b>„Статистически данни“</b> по теми, <b>прессъобщения</b> и публикации, <b>календар</b> на публикациите, методология</td></tr>
+<tr><td class="l"><a href="https://infostat.nsi.bg/infostat/pages/external/login.jsf" target="_blank" rel="noopener">Инфостат</a></td><td class="l">Информационна система на НСИ с таблици, които се настройват (години, области, показатели) и се свалят. Безплатната част не изисква регистрация.</td></tr>
+<tr><td class="l"><a href="https://ec.europa.eu/eurostat/data/database" target="_blank" rel="noopener">База данни на Евростат</a></td><td class="l">Сравнения между държавите от ЕС. Всеки набор от данни има код (напр. <code>une_rt_a</code> за безработица).</td></tr>
+<tr><td class="l"><a href="https://ec.europa.eu/eurostat/statistics-explained/index.php?title=Main_Page" target="_blank" rel="noopener">Statistics Explained</a></td><td class="l">Статии на Евростат, които обясняват данните с графики и текст (на английски)</td></tr>
+</table>
+<p>В Инфостат статистическите показатели са групирани в: <b>Бизнес статистика · Демографска и социална статистика · Макроикономическа статистика · Многотематична статистика · Статистика на околната среда и енергетиката</b>.</p>
+
+<h3>Кое изследване какво мери</h3>
+<p>Много въпроси в Тест 2 се решават по-бързо, ако знаеш от кое изследване идва показателят.</p>
+<table class="t">
+<tr><th class="l">Показател</th><th class="l">Откъде идва</th></tr>
+<tr><td class="l">Население, раждания, смъртни случаи, бракове, средна възраст на майката, очаквана продължителност на живота</td><td class="l">Демографска статистика (текуща), Преброяване 2021</td></tr>
+<tr><td class="l">Население по общини, домакинства по брой членове, образование на населението</td><td class="l">Преброяване (последно 2021 г.)</td></tr>
+<tr><td class="l">Прогнози за населението (напр. за 2070 г.)</td><td class="l">Демографски прогнози на НСИ</td></tr>
+<tr><td class="l">Коефициент на безработица, заетост, икономическа активност</td><td class="l">Наблюдение на работната сила (тримесечно, извадково)</td></tr>
+<tr><td class="l">Бедност, материални лишения, неравенство, доход на домакинствата</td><td class="l">Статистика на доходите и условията на живот (EU-SILC)</td></tr>
+<tr><td class="l">Разходи на домакинствата по групи, средни доходи на член на домакинството</td><td class="l">Бюджети на домакинствата</td></tr>
+<tr><td class="l">Използване на интернет, онлайн пазаруване, социални мрежи</td><td class="l">Изследване за ИКТ в домакинствата и при лицата</td></tr>
+<tr><td class="l">Наднормено тегло, тютюнопушене, хранене</td><td class="l">Европейско здравно интервю / Национално здравно интервю</td></tr>
+<tr><td class="l">Средна заплата по икономически дейности</td><td class="l">Статистика на заетите и средната работна заплата; изследване на разходите за труд</td></tr>
+<tr><td class="l">Инфлация</td><td class="l">ИПЦ и ХИПЦ (месечно)</td></tr>
+<tr><td class="l">БВП, растеж на икономиката</td><td class="l">Национални сметки (тримесечно и годишно)</td></tr>
+<tr><td class="l">Нощувки, места за настаняване, пътувания на българи в чужбина</td><td class="l">Статистика на туризма</td></tr>
+<tr><td class="l">Отпадъци, емисии</td><td class="l">Статистика на околната среда</td></tr>
+<tr><td class="l">Имена (най-често срещани), рождени и имени дни</td><td class="l">Инфографики на НСИ по данни от гражданската регистрация</td></tr>
+</table>
+
+<h3>Седем правила за бързо търсене</h3>
+<ol>
+<li><b>Прочети точно въпроса</b>: коя година, към кой момент („към 31.12“), коя територия (страна, статистически район, област, община), кой пол, коя възрастова група.</li>
+<li><b>Внимавай с мерната единица</b>: хиляди, проценти, промили (‰ – на 1000 души), лева или евро.</li>
+<li><b>Различавай район и област</b>: в България има 6 статистически района (Северозападен, Северен централен, Североизточен, Югоизточен, Югозападен, Южен централен) и 28 области.</li>
+<li><b>Проверявай дали числото е окончателно</b>: в Евростат бележките до числата значат <code>p</code> – предварителни, <code>e</code> – оценка, <code>b</code> – прекъсване в реда, <code>:</code> – няма данни.</li>
+<li><b>Евро и лева</b>: от 2026 г. България използва евро. По-старите данни на НСИ са в лева; 1 евро = 1,95583 лв.</li>
+<li><b>ЕС-27 или ЕС-28</b>: до 2020 г. в ЕС е и Обединеното кралство (ЕС-28), след това ЕС-27. Не смесвай.</li>
+<li><b>Търсачка</b>: често най-бързо е да напишеш в Google ключовата дума и <code>site:nsi.bg</code>, напр. <code>средна възраст майка първо раждане site:nsi.bg</code>.</li>
+</ol>
+
+<h3>Как се свалят данни в Excel</h3>
+<div class="two">
+<div class="box ex"><span class="ttl">От Инфостат</span>
+<ol style="margin:0;padding-left:18px">
+<li>Отвори модула с тема, напр. „Население“.</li>
+<li>Избери показателя и отметни нужните години и територии.</li>
+<li>Покажи таблицата и избери изтегляне във формат на Excel.</li>
+<li>В Excel провери десетичния знак (НСИ пише десетична <b>точка</b> в някои таблици) и мерната единица в заглавието.</li>
+</ol></div>
+<div class="box ex"><span class="ttl">От Евростат</span>
+<ol style="margin:0;padding-left:18px">
+<li>В базата данни намери набора по тема или по код.</li>
+<li>В Data Browser избери държави и години (бутони „+“ над таблицата).</li>
+<li>Бутон <b>Download</b> → формат XLSX или CSV.</li>
+<li>Препиши кода на набора и датата на сваляне – трябват за цитирането.</li>
+</ol></div>
+</div>
+
+<h3>Как се цитира източник</h3>
+<p>Под всяка таблица и графика се пише откъде са данните. Препоръчителен формат:</p>
+<p class="formula">Източник: НСИ, [име на таблицата / изследването], [година на данните]; [адрес], достъпено на [дата].</p>
+<div class="box calc"><span class="ttl">Реши: състави цитат</span>
+<div class="row"><label>Институция <select id="c10_i"><option>НСИ</option><option>Евростат</option><option>НСИ, Инфостат</option></select></label></div>
+<div class="row"><label>Таблица / изследване <input type="text" id="c10_t" style="width:330px" value="Население по области, общини и пол"></label></div>
+<div class="row"><label>Година на данните <input type="text" class="sm" id="c10_y" value="2025"></label><label>Код на набора (Евростат) <input type="text" class="sm" id="c10_c" placeholder="напр. une_rt_a"></label></div>
+<div class="row"><label>Адрес <input type="text" id="c10_u" style="width:330px" value="https://www.nsi.bg/"></label><label>Достъпено на <input type="text" class="sm" id="c10_d"></label></div>
+<button class="b" onclick="calc10()">Състави</button><div id="c10_out" class="out"></div></div>
+
+<h3>Провери се: кой показател откъде е</h3>
+<div class="box task"><span class="ttl">Упражнение</span><div id="mc10"></div></div>
+
+<div class="box ref"><span class="ttl">Сборник на НСИ</span><p>Разделът <b>„Използване на официални източници на статистически данни“</b> (стр. 112–138 в сборника, въпроси 1–120, с отделна номерация). Използвай ги за упражнение по търсене; отговорите в сборника са за старите данни.</p></div>
+</section>
+
+<!-- ================= ТЕМА 11 ================= -->
+<section class="topic" id="t11">
+<h2>11. Как се чете статистическа публикация (Тест 3)</h2>
+<p class="lead">В Тест 3 получаваш публикация на НСИ (прессъобщение) и 10 въпроса по нея. Сборникът няма такива задачи, затова тук има учебна публикация.</p>
+
+<h3>Как е устроено прессъобщението на НСИ</h3>
+<ol>
+<li><b>Заглавие</b> – темата и периодът („… през юли 2026 година“).</li>
+<li><b>Основни резултати</b> – първият абзац или списък с най-важните числа.</li>
+<li><b>Текст по раздели</b> – подробности, сравнения с предходен период, по региони, по групи.</li>
+<li><b>Таблици и графики</b>.</li>
+<li><b>Методологични бележки</b> – какво точно се мери, обхват, определения. <b>Чети ги!</b> Там често е отговорът на „коварния“ въпрос.</li>
+</ol>
+<div class="box def"><span class="ttl">Какво питат обикновено</span>
+• намиране на число в текста или таблицата;<br>
+• изменение в проценти или в процентни пунктове;<br>
+• дял от общото;<br>
+• сравнение: коя група или регион е най-голям, кой расте най-бързо;<br>
+• изчисление на производен показател (средно на човек, средна цена);<br>
+• кое твърдение <b>не следва</b> от публикацията.</div>
+
+<h3>Учебна публикация</h3>
+<div class="press">
+<p class="hint" style="margin-top:0">⚠ Учебен пример с измислени данни, написан в стила на прессъобщенията на НСИ. Това не е истинска публикация.</p>
+<h4>ДЕЙНОСТ НА МЕСТАТА ЗА НАСТАНЯВАНЕ ПРЕЗ ЮЛИ 2026 ГОДИНА</h4>
+<p><b>Основни резултати.</b> През юли 2026 г. в страната са функционирали 3 920 места за настаняване с над 10 легла. Реализираните нощувки са 5 240 хил., с 5,2% повече спрямо юли 2025 г. Нощувките на чужденци се увеличават с 6,9%, а на българските граждани – с 2,2%. Приходите от нощувки достигат 296 млн. евро, или с 9,2% повече спрямо юли 2025 г.</p>
+<p><b>Пренощували лица и заетост.</b> Пренощувалите лица са 1 310 хил., с 3,1% повече. Общата заетост на леглата е 58,4%, при 56,1% през юли 2025 година.</p>
+<table class="t">
+<tr><th class="l">Показател</th><th>Юли 2025</th><th>Юли 2026</th></tr>
+<tr><td class="l">Нощувки – общо, хил.</td><td>4 980</td><td>5 240</td></tr>
+<tr><td class="l">в т.ч. на български граждани, хил.</td><td>1 790</td><td>1 830</td></tr>
+<tr><td class="l">в т.ч. на чужденци, хил.</td><td>3 190</td><td>3 410</td></tr>
+<tr><td class="l">Пренощували лица, хил.</td><td>1 270</td><td>1 310</td></tr>
+<tr><td class="l">Приходи от нощувки, млн. евро</td><td>271</td><td>296</td></tr>
+<tr><td class="l">Заетост на леглата, %</td><td>56,1</td><td>58,4</td></tr>
+</table>
+<p><b>Нощувки по области, юли 2026 г., хил.:</b> Бургас – 1 980; Варна – 1 640; Благоевград – 410; София (столица) – 390; Смолян – 180; останалите области – 640.</p>
+<p class="hint"><b>Методологични бележки.</b> Наблюдението обхваща местата за настаняване с над 10 легла. Нощувка е всяка нощ, прекарана от едно лице в място за настаняване. Заетостта на леглата е отношението на реализираните леглоденонощия към наличните леглоденонощия за месеца, в проценти.</p>
+</div>
+
+<div class="box task"><span class="ttl">10 въпроса като в Тест 3</span><p class="hint">Може да използваш калкулатор. Отговорите се проверяват накрая.</p><div id="mc11"></div></div>
+
+<div class="box xl"><span class="ttl">Съвети за Тест 3</span>
+<ul style="margin:0;padding-left:18px">
+<li>Първо прочети <b>въпросите</b>, после публикацията – така знаеш какво търсиш.</li>
+<li>Подчертай периода и мерната единица на всяко число.</li>
+<li>Изменение на процент (заетост, безработица, дял) почти винаги се пита в <b>процентни пунктове</b>.</li>
+<li>Ако въпросът е „кое не може да се заключи“, търси твърдение, за което няма данни в публикацията (население, доволство, причини).</li>
+<li>Направи си таблица в Excel с числата от публикацията – по-малко грешки при сметките.</li>
+</ul></div>
+</section>
+<!-- ================= ТЕМА 12 ================= -->
+<section class="topic" id="t12">
+<h2>12. Тест като на олимпиадата</h2>
+<p class="lead notest">10 въпроса в стила на Тест 1. Темите са в същата пропорция като в сборника: около 4 по вероятности, 2 за нормално разпределение, 1 за регресия, 3 описателни или за извадки. Всеки нов тест е с различни числа.</p>
+<div class="box warn notest"><span class="ttl">Точкуване като на олимпиадата</span>Верен отговор <b>+1</b>, грешен <b>−0,33</b>, празен <b>0</b>. Ако не знаеш – остави празно. Засечи си време: целта е около 3 минути на въпрос.</div>
+<div class="notest"><button class="b" onclick="newTest()">Нов тест</button><button class="b2" onclick="checkTest()">Предай и провери</button><button class="b2" onclick="doPrint('p-test')">Печат с отговори накрая</button></div>
+<div class="printonly"><p>Име: ______________________ Дата: ____________ Точки: ______</p><p class="hint">Верен отговор +1, грешен −0,33, празен 0.</p></div>
+<div id="testBox"></div>
+<div id="testScore" class="out"></div>
+<div id="testKey" class="printonly"></div>
+</section>
+
+<!-- ================= ТЕМА 13 ================= -->
+<section class="topic" id="t13">
+<h2>13. Втори етап: статистическият доклад</h2>
+<p class="lead">Най-важната част от олимпиадата: по регламента от 2026 г. докладът носи 75% от крайната оценка.</p>
+
+<h3>Какво казва регламентът (2026 г.)</h3>
+<ul>
+<li>Данните се дават от НСИ на сайта на олимпиадата точно преди втория етап. <b>Използват се само те.</b> Анализ с допълнителни източници не се оценява.</li>
+<li>Обем: <b>до 8 страници</b>. На първата страница: име на отбора, училище, град, категория.</li>
+<li>Файл: <b>PDF до 15 MB</b>, с име – името на отбора.</li>
+<li>Всеки софтуер е разрешен (Excel, Google Sheets, Python, R…).</li>
+<li>Отбори с еднакви разработки по оформление и/или съдържание получават половината от точките.</li>
+<li>Срок за 2027 г.: 16.01 – 15.02.2027. Провери регламента за текущата година на <a href="https://www.nsi.bg/esc-2027/" target="_blank" rel="noopener">сайта на олимпиадата</a>.</li>
+</ul>
+
+<h3>Как се оценява</h3>
+<table class="t">
+<tr><th class="l">Раздел</th><th>Тежест</th><th class="l">Какво търси журито</th></tr>
+<tr><td class="l"><b>Цели</b></td><td>20%</td><td class="l">ясни въпроси, на които докладът отговаря; защо темата е важна</td></tr>
+<tr><td class="l"><b>Анализ на данните</b></td><td>40%</td><td class="l">правилни и подходящи методи, верни сметки, тълкуване на резултатите</td></tr>
+<tr><td class="l"><b>Визия, структура и представяне</b></td><td>25%</td><td class="l">логичен ред, четими графики и таблици, номерирани, със заглавия и източник</td></tr>
+<tr><td class="l"><b>Изводи и заключения</b></td><td>15%</td><td class="l">отговори на целите, опрени на анализа; ограничения на данните</td></tr>
+</table>
+
+<h3>Шаблон на доклада (8 страници)</h3>
+<table class="t">
+<tr><th class="l">Стр.</th><th class="l">Съдържание</th></tr>
+<tr><td class="l">1</td><td class="l">Заглавна: отбор, училище, град, категория А; заглавие на доклада. Може и кратко резюме (3–4 изречения с главния извод).</td></tr>
+<tr><td class="l">2</td><td class="l"><b>1. Цели.</b> 3–4 конкретни въпроса, на които ще отговорите. Пример: „Как се е изменил делът на … през периода …?“, „Има ли разлика между районите?“, „Свързани ли са … и …?“. Кратко описание на данните: какво, за кой период, каква територия, мерни единици.</td></tr>
+<tr><td class="l">3–6</td><td class="l"><b>2. Анализ на данните.</b> По един подраздел на въпрос. Във всеки: графика или таблица → какво се вижда (числа!) → какво означава.</td></tr>
+<tr><td class="l">7</td><td class="l"><b>3. Изводи и заключения.</b> Отговор на всеки въпрос от целите, по реда им. Ограничения: какво данните не показват. Една-две препоръки или идеи.</td></tr>
+<tr><td class="l">8</td><td class="l">Резерв: допълнителна графика или таблица, източник на данните.</td></tr>
+</table>
+
+<h3>Кои методи от помагалото да се използват</h3>
+<table class="t">
+<tr><th class="l">Въпрос в доклада</th><th class="l">Метод</th><th class="l">Тема</th></tr>
+<tr><td class="l">Каква е структурата?</td><td class="l">дялове, стълбовидна графика (кръгова само при малко части)</td><td class="l">3, 4</td></tr>
+<tr><td class="l">Как се изменя във времето?</td><td class="l">линейна графика, верижни и базисни индекси, среден темп</td><td class="l">5</td></tr>
+<tr><td class="l">Кой регион, коя група се различава?</td><td class="l">сравнение, относителни величини (на 1000 души, на човек), средна, медиана</td><td class="l">4</td></tr>
+<tr><td class="l">Колко са различни регионите?</td><td class="l">размах, σ, коефициент на вариация, box plot</td><td class="l">4</td></tr>
+<tr><td class="l">Свързани ли са два показателя?</td><td class="l">диаграма на разсейване, r, регресионна права, R²</td><td class="l">8</td></tr>
+<tr><td class="l">Как се променя разпределението?</td><td class="l">хистограма, квартили, асиметрия</td><td class="l">3, 4</td></tr>
+</table>
+
+<h3>Чести грешки</h3>
+<div class="box warn"><ul style="margin:0;padding-left:18px">
+<li>Графика без заглавие, без мерна единица или без източник.</li>
+<li>Сравняване на абсолютни числа между региони с различно население (вместо на 1000 души).</li>
+<li>Процентни пунктове, наречени „проценти“.</li>
+<li>„r = 0,8, значи А предизвиква Б“ – корелацията не е причина.</li>
+<li>Изводи, които не следват от собствения анализ, или изводи без числа.</li>
+<li>Твърде много графики с малко текст: всяка графика трябва да е последвана от 2–3 изречения тълкуване.</li>
+<li>3D графики, кръгови графики с 10 части, оси, които не започват от нула без причина.</li>
+<li>Данни от други източници – не се оценяват.</li>
+</ul></div>
+
+<h3>Чеклист преди предаване</h3>
+<p class="hint">Отметките се помнят в този браузър.</p>
+<ul class="check" id="chk13"></ul>
+
+<h3>Самооценка по критериите</h3>
+<div class="box calc"><span class="ttl">Реши: колко точки би дало журито</span>
+<p class="hint">Оцени всеки раздел от 0 до 10 (честно!). Калкулаторът го претегля по регламента.</p>
+<div class="row"><label>Цели <input type="text" class="sm" id="c13_1" value="8"></label><label>Анализ <input type="text" class="sm" id="c13_2" value="7"></label><label>Представяне <input type="text" class="sm" id="c13_3" value="8"></label><label>Изводи <input type="text" class="sm" id="c13_4" value="6"></label></div>
+<div class="row"><label>Резултат от първия етап (от 100) <input type="text" class="sm" id="c13_s1" value="70"></label></div>
+<button class="b" onclick="calc13()">Реши</button><div id="c13_out" class="out"></div></div>
+
+<h3>План за четирите седмици</h3>
+<table class="t">
+<tr><th class="l">Седмица</th><th class="l">Задача</th></tr>
+<tr><td class="l">1 (16–22.01)</td><td class="l">Разгледайте данните: какво има, какви мерни единици, кои години. Изберете 3–4 въпроса (цели). Разпределете ролите в отбора.</td></tr>
+<tr><td class="l">2 (23–29.01)</td><td class="l">Сметки и графики в Excel/Sheets. Всяка графика – със заглавие, оси, единици, източник.</td></tr>
+<tr><td class="l">3 (30.01–05.02)</td><td class="l">Текстът: тълкуване под всяка графика, изводи, ограничения. Първи пълен вариант.</td></tr>
+<tr><td class="l">4 (06–15.02)</td><td class="l">Ментор и съученик четат и коментират. Поправки, проверка на числата, чеклистът, PDF. Предаване поне ден преди срока.</td></tr>
+</table>
+</section>
+</main></div>
+<script>
+"use strict";
+/* ============ ПОМОЩНИ ФУНКЦИИ ============ */
+const $ = id => document.getElementById(id);
+function nums(s){
+  // числата се разделят с интервал, ; или нов ред; запетая или точка = десетичен знак
+  s = String(s).replace(/,\s+/g,' ').replace(/[;\t\n\r]+/g,' ');
+  return s.split(/\s+/).filter(t=>t.length).map(t=>Number(t.replace(',','.'))).filter(v=>!isNaN(v));
+}
+function num(s){ const v = Number(String(s).trim().replace(/\s/g,'').replace(',','.')); return isNaN(v)?NaN:v; }
+function fmt(x,d=3){
+  if(x===null||x===undefined||isNaN(x)) return '–';
+  if(!isFinite(x)) return '∞';
+  let s = (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d);
+  if(s.indexOf('.')>=0) s = s.replace(/0+$/,'').replace(/\.$/,'');
+  if(s==='-0') s='0';
+  let [ip,dp]=s.split('.'); const neg=ip.startsWith('-'); if(neg) ip=ip.slice(1);
+  if(ip.length>4) ip=ip.replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+  return (neg?'-':'')+ip+(dp!==undefined?','+dp:'');
+}
+function pct(x,d=2){ return fmt(x*100,d)+'%'; }
+function sum(a){ return a.reduce((p,c)=>p+c,0); }
+function mean(a){ return sum(a)/a.length; }
+function sorted(a){ return a.slice().sort((x,y)=>x-y); }
+function median(a){ const s=sorted(a), n=s.length; return n%2? s[(n-1)/2] : (s[n/2-1]+s[n/2])/2; }
+function quantInc(a,p){ // като PERCENTILE.INC / QUARTILE.INC в Excel
+  const s=sorted(a), n=s.length, h=(n-1)*p, lo=Math.floor(h), hi=Math.ceil(h);
+  return s[lo]+(h-lo)*(s[hi]-s[lo]);
+}
+function modes(a){
+  const m=new Map(); a.forEach(v=>m.set(v,(m.get(v)||0)+1));
+  let mx=0; m.forEach(c=>{if(c>mx)mx=c;});
+  if(mx<=1) return {vals:[],f:1};
+  const r=[]; m.forEach((c,v)=>{if(c===mx)r.push(v);});
+  return {vals:r.sort((x,y)=>x-y),f:mx};
+}
+function variance(a,ddof){ const m=mean(a); return sum(a.map(v=>(v-m)*(v-m)))/(a.length-ddof); }
+function fact(n){ let r=1; for(let i=2;i<=n;i++) r*=i; return r; }
+function comb(n,k){ if(k<0||k>n) return 0; k=Math.min(k,n-k); let r=1; for(let i=1;i<=k;i++) r=r*(n-k+i)/i; return Math.round(r); }
+function perm(n,k){ if(k<0||k>n) return 0; let r=1; for(let i=0;i<k;i++) r*=(n-i); return r; }
+function binom(n,k,p){ return comb(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k); }
+function erf(x){ // точност ~1e-12 (разложение + верижна дроб)
+  const s=Math.sign(x); x=Math.abs(x);
+  if(x<3){ let t=x, r=x, n=0; const x2=x*x; do{ n++; t*=-x2/n; const add=t/(2*n+1); r+=add; if(Math.abs(add)<1e-16) break; }while(n<200); return s*2/Math.sqrt(Math.PI)*r; }
+  // голямо x
+  let f=0; for(let k=60;k>=1;k--) f=k/2/(x+f);
+  return s*(1-Math.exp(-x*x)/Math.sqrt(Math.PI)/(x+f));
+}
+function Phi(z){ return 0.5*(1+erf(z/Math.SQRT2)); }
+function PhiInv(p){ // Acklam + една стъпка Нютон
+  if(p<=0) return -Infinity; if(p>=1) return Infinity;
+  const a=[-3.969683028665376e+01,2.209460984245205e+02,-2.759285104469687e+02,1.383577518672690e+02,-3.066479806614716e+01,2.506628277459239e+00];
+  const b=[-5.447609879822406e+01,1.615858368580409e+02,-1.556989798598866e+02,6.680131188771972e+01,-1.328068155288572e+01];
+  const c=[-7.784894002430293e-03,-3.223964580411365e-01,-2.400758277161838e+00,-2.549732539343734e+00,4.374664141464968e+00,2.938163982698783e+00];
+  const d=[7.784695709041462e-03,3.224671290700398e-01,2.445134137142996e+00,3.754408661907416e+00];
+  const pl=0.02425; let q,r,x;
+  if(p<pl){ q=Math.sqrt(-2*Math.log(p)); x=(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  else if(p<=1-pl){ q=p-0.5; r=q*q; x=(((((a[0]*r+a[1])*r+a[2])*r+a[3])*r+a[4])*r+a[5])*q/(((((b[0]*r+b[1])*r+b[2])*r+b[3])*r+b[4])*r+1); }
+  else { q=Math.sqrt(-2*Math.log(1-p)); x=-(((((c[0]*q+c[1])*q+c[2])*q+c[3])*q+c[4])*q+c[5])/((((d[0]*q+d[1])*q+d[2])*q+d[3])*q+1); }
+  const e=Phi(x)-p, u=e*Math.sqrt(2*Math.PI)*Math.exp(x*x/2); return x-u/(1+x*u/2);
+}
+function rnd(a,b){ return a+Math.floor(Math.random()*(b-a+1)); }
+function rndf(a,b,d){ const k=Math.pow(10,d); return Math.round((a+Math.random()*(b-a))*k)/k; }
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function show(id,html){ $(id).innerHTML = html; }
+function err(id,msg){ $(id).innerHTML = '<div class="res bad">'+msg+'</div>'; }
+
+/* ============ НАВИГАЦИЯ ============ */
+function showTopic(){
+  let h = (location.hash||'#t0').slice(1);
+  if(!$(h)) h='t0';
+  document.querySelectorAll('section.topic').forEach(s=>s.classList.toggle('shown', s.id===h));
+  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+h));
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange', showTopic);
+
+/* ============ ПЕЧАТ ============ */
+function doPrint(mode){
+  if(mode==='p-test' && !CURTEST) newTest();
+  if(mode==='p-test') renderTestKey();
+  document.body.classList.remove('p-current','p-all','p-test');
+  document.body.classList.add(mode);
+  // затворените <details> не се печатат, затова ги отваряме временно
+  OPENED = [];
+  if(mode!=='p-test') document.querySelectorAll('details:not([open])').forEach(d=>{ d.open=true; OPENED.push(d); });
+  setTimeout(()=>{ window.print(); }, 50);
+}
+let OPENED = [];
+window.addEventListener('afterprint', ()=>{ document.body.classList.remove('p-current','p-all','p-test'); OPENED.forEach(d=>d.open=false); OPENED=[]; });
+
+/* ============ SVG ГРАФИКИ ============ */
+function svgBars(labels, vals, opt={}){
+  const W=opt.w||560, H=opt.h||240, L=46, B=40, T=14, R=10;
+  const mx = opt.max || Math.max(...vals)*1.1 || 1, mn = opt.min||0;
+  const n=vals.length, bw=(W-L-R)/n;
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px" role="img">`;
+  for(let i=0;i<=4;i++){ const v=mn+(mx-mn)*i/4, y=H-B-(H-B-T)*i/4;
+    s+=`<line x1="${L}" x2="${W-R}" y1="${y}" y2="${y}" stroke="#e3e7ee"/><text x="${L-6}" y="${y+4}" font-size="11" text-anchor="end" fill="#5b6475">${fmt(v,1)}</text>`; }
+  vals.forEach((v,i)=>{ const h=(H-B-T)*(v-mn)/(mx-mn), x=L+i*bw+bw*0.15, y=H-B-h;
+    s+=`<rect x="${x}" y="${y}" width="${bw*0.7}" height="${Math.max(h,0)}" fill="${opt.color||'#4a7fd4'}" rx="2"/>`;
+    s+=`<text x="${x+bw*0.35}" y="${y-4}" font-size="11" text-anchor="middle" fill="#1d2433">${fmt(v,2)}</text>`;
+    s+=`<text x="${x+bw*0.35}" y="${H-B+15}" font-size="11" text-anchor="middle" fill="#1d2433">${esc(labels[i])}</text>`; });
+  s+=`<line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#5b6475"/>`;
+  if(opt.title) s+=`<text x="${W/2}" y="${H-6}" font-size="12" text-anchor="middle" fill="#5b6475">${esc(opt.title)}</text>`;
+  return s+'</svg>';
+}
+function svgNormal(mu,sd,a,b){ // засенчва a<X<b (a или b може да са ±Infinity)
+  const W=560,H=200,L=20,R=20,B=30,T=10, x0=mu-4*sd, x1=mu+4*sd;
+  const X=v=>L+(v-x0)/(x1-x0)*(W-L-R), pdf=v=>Math.exp(-0.5*((v-mu)/sd)**2), Y=v=>H-B-(H-B-T)*pdf(v);
+  let path='', area='';
+  const lo=Math.max(a,x0), hi=Math.min(b,x1);
+  for(let i=0;i<=200;i++){ const v=x0+(x1-x0)*i/200; path+=(i?'L':'M')+X(v).toFixed(1)+' '+Y(v).toFixed(1); }
+  if(hi>lo){ area='M'+X(lo).toFixed(1)+' '+(H-B); for(let i=0;i<=120;i++){ const v=lo+(hi-lo)*i/120; area+='L'+X(v).toFixed(1)+' '+Y(v).toFixed(1);} area+='L'+X(hi).toFixed(1)+' '+(H-B)+'Z'; }
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px">`;
+  if(area) s+=`<path d="${area}" fill="#9fc0f5"/>`;
+  s+=`<path d="${path}" fill="none" stroke="#16325c" stroke-width="2"/><line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="#5b6475"/>`;
+  for(let k=-3;k<=3;k++){ const v=mu+k*sd; s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${H-B}" y2="${H-B+4}" stroke="#5b6475"/><text x="${X(v)}" y="${H-B+17}" font-size="11" text-anchor="middle">${fmt(v,2)}</text>`; }
+  return s+'</svg>';
+}
+function svgScatter(x,y,lines){
+  const W=420,H=300,L=44,B=34,T=10,R=12;
+  const xmn=Math.min(...x),xmx=Math.max(...x),ymn=Math.min(...y),ymx=Math.max(...y);
+  const px=(xmx-xmn)*0.08||1, py=(ymx-ymn)*0.08||1;
+  const a0=xmn-px,a1=xmx+px,b0=ymn-py,b1=ymx+py;
+  const X=v=>L+(v-a0)/(a1-a0)*(W-L-R), Y=v=>H-B-(v-b0)/(b1-b0)*(H-B-T);
+  let s=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-B-T}" fill="#fafbfd" stroke="#c9d1dd"/>`;
+  for(let i=0;i<=4;i++){ const vx=a0+(a1-a0)*i/4, vy=b0+(b1-b0)*i/4;
+    s+=`<text x="${X(vx)}" y="${H-B+16}" font-size="11" text-anchor="middle">${fmt(vx,1)}</text><text x="${L-5}" y="${Y(vy)+4}" font-size="11" text-anchor="end">${fmt(vy,1)}</text>`; }
+  (lines||[]).forEach(l=>{ s+=`<line x1="${X(a0)}" y1="${Y(l.a+l.b*a0)}" x2="${X(a1)}" y2="${Y(l.a+l.b*a1)}" stroke="${l.c}" stroke-width="2" clip-path="url(#cp)"/>`; });
+  s+=`<clipPath id="cp"><rect x="${L}" y="${T}" width="${W-L-R}" height="${H-B-T}"/></clipPath>`;
+  x.forEach((v,i)=>{ s+=`<circle cx="${X(v)}" cy="${Y(y[i])}" r="4" fill="#c2410c"/>`; });
+  return s+'</svg>';
+}
+
+/* ============ УПРАЖНЕНИЯ (обща рамка) ============ */
+// gen() връща {q:html, parts:[{label, ans, tol?, unit?}], sol:html}
+const EX = {};
+function exRender(id){
+  const t = EX[id].gen(); EX[id].cur = t;
+  let h = `<div>${t.q}</div><div class="row">`;
+  t.parts.forEach((p,i)=>{ h+=`<label>${p.label} <input type="text" class="sm" id="${id}_a${i}"> ${p.unit||''}</label>`; });
+  h += `</div><button class="b" onclick="exCheck('${id}')">Провери</button><button class="b2" onclick="exRender('${id}')">Нова задача</button>
+  <div id="${id}_fb" class="out"></div><details><summary>Покажи решението</summary><div class="steps">${t.sol}</div></details>`;
+  show(id,h);
+}
+function exCheck(id){
+  const t = EX[id].cur; let all=true, h='';
+  t.parts.forEach((p,i)=>{
+    const v = num($(id+'_a'+i).value);
+    const tol = p.tol!==undefined ? p.tol : Math.max(0.01, Math.abs(p.ans)*0.005);
+    const ok = !isNaN(v) && Math.abs(v-p.ans)<=tol+1e-12;
+    if(!ok) all=false;
+    h += `<div>${p.label} ${ok?'<span class="ok">✔ вярно</span>':'<span class="bad">✘ не е вярно</span>'}</div>`;
+  });
+  show(id+'_fb', `<div class="res">${h}${all?'<div class="ok">Браво! Всичко е вярно.</div>':'<div class="hint">Провери изчисленията или отвори решението. Допуска се малка грешка от закръгляне.</div>'}</div>`);
+}
+function regEx(id,gen){ EX[id]={gen}; }
+
+/* ============ ВЪПРОСИ С ИЗБОР (за теми 1, 2, 10, 11) ============ */
+function mcRender(id, qs){
+  let h='';
+  qs.forEach((q,i)=>{
+    h+=`<div class="q" id="${id}_q${i}"><div class="qt">${i+1}. ${q.q}</div>`;
+    q.o.forEach((o,j)=>{ h+=`<label><input type="radio" name="${id}_q${i}" value="${j}"> ${'АБВГ'[j]}) ${o}</label>`; });
+    h+=`<div class="expl">${q.e||''}</div></div>`;
+  });
+  h+=`<button class="b" onclick="mcCheck('${id}')">Провери</button><span id="${id}_sc" class="score"></span>`;
+  show(id,h); MC[id]=qs;
+}
+const MC={};
+function mcCheck(id){
+  const qs=MC[id]; let ok=0;
+  qs.forEach((q,i)=>{ const el=$(id+'_q'+i), s=document.querySelector(`input[name="${id}_q${i}"]:checked`);
+    el.classList.remove('right','wrong','skip'); el.classList.add('done');
+    if(!s) el.classList.add('skip'); else if(+s.value===q.a){ el.classList.add('right'); ok++; } else el.classList.add('wrong');
+    if(!el.querySelector('.ra')) el.querySelector('.expl').insertAdjacentHTML('afterbegin',`<b class="ra">Верен отговор: ${'АБВГ'[q.a]}. </b>`);
+  });
+  show(id+'_sc', ` ${ok} от ${qs.length} верни`);
+}
+
+/* ============ СБОРНИК НА НСИ: ОТГОВОРИ ============ */
+const KEY = "1Г2Г3Г4В5Г6В7В8Б9Б10Б11Г12В13А14В15А16В17В18В19В20А21А22Б23Б24А25В26Г27А28В29А30В31В32Г33Г34В35В36В37Г38Б39Б40Б41Г42Г43Г44В45В46В47Г48Б49Б50Б51Г52Г53Г54В55В56В57Г58Б59Б60Б61В62Б63Б64Г65Г66Г67Б68В69В70Г71В72А73Г74А75В76А77В78Б79В80В81В82В83В84В85Г86Г87Г88Б89В90Б91В92А93В94В95Г96Г97Б98В99Г100Б101А102А103В104А105А106Г107Б108А109Б110А111В112В113Г114Б115В116Б117В118Г119Б120Г121Б122Г123В124Б125А126В127А128Б129В130В131А132А133В134Б135А136Б137А138Г139А140А141Г142Г143Б144Г145В146В147В148В149В150Б";
+const ANS={}; KEY.replace(/(\d+)([АБВГ])/g,(m,n,l)=>{ANS[n]=l;});
+function refList(nums){ return nums.map(n=>`<span class="ans">№ ${n} – <b>${ANS[n]}</b></span>`).join(' '); }
+function fillRefs(){
+  document.querySelectorAll('[data-ref]').forEach(el=>{
+    const n = el.getAttribute('data-ref').split(',').map(s=>s.trim());
+    el.innerHTML = `<div>Задачи: ${n.map(x=>'№ '+x).join(', ')}</div><details><summary>Покажи отговорите от сборника</summary>${refList(n)}</details>`;
+  });
+}
+/* ================= ТЕМА 1 ================= */
+function initT1(){
+  mcRender('mc1',[
+    {q:'Коя институция произвежда официалната статистика в България?',o:['Българската народна банка','Националният статистически институт','Министерството на финансите','Евростат'],a:1,e:'НСИ е органът на официалната статистика. Евростат събира данните на всички държави от ЕС.'},
+    {q:'Преброяването на населението е:',o:['извадково изследване','изчерпателно наблюдение','административен източник','експеримент'],a:1,e:'При преброяване се наблюдават всички лица, затова е изчерпателно.'},
+    {q:'Наблюдението на работната сила (анкета сред част от домакинствата) е пример за:',o:['изчерпателно наблюдение','извадково изследване','регистър','преброяване'],a:1,e:'Анкетира се извадка от домакинства и резултатите се разпростират върху всички.'},
+    {q:'Принципът „статистическа тайна“ означава, че:',o:['НСИ не публикува данни','данните за конкретен човек или фирма не се разкриват','данните се публикуват само за държавата','само учените имат достъп до данните'],a:1,e:'Публикуват се обобщени данни, по които не може да се разпознае конкретна единица.'},
+    {q:'Кое е пример за описателна (дескриптивна) статистика?',o:['Оценка на безработицата в страната по анкета на 20 000 души','Средната оценка на учениците в един клас','Проверка дали ново лекарство действа','Прогноза на населението за 2050 г.'],a:1,e:'Средната оценка на клас описва данни, които имаме изцяло. Останалите правят изводи отвъд наличните данни.'},
+    {q:'Защо НСИ публикува данните по календар, обявен предварително?',o:['за да се публикуват по-бавно','за да получат всички потребители данните едновременно и безпристрастно','защото така изисква Евростат за всяка публикация','за да има време да се променят резултатите'],a:1,e:'Календарът гарантира безпристрастност: никой не получава данните преди другите.'}
+  ]);
+}
+
+/* ================= ТЕМА 2 ================= */
+const T2ITEMS = [
+  ['брой деца в семейството','qd'],['ръст на ученик (см)','qc'],['пол','nom'],['област на раждане','nom'],
+  ['категория на хотела (1–5 звезди)','ord'],['образование: основно, средно, висше','ord'],['месечна заплата','qc'],
+  ['пощенски код','nom'],['брой продадени автомобили за месец','qd'],['време за пътуване до работа','qc'],
+  ['вид гориво на колата','nom'],['оценка по скала „слаб … отличен“','ord'],['площ на земеделски стопанства (дка)','qc'],
+  ['брой нощувки на турист','qd'],['марка на телефона','nom'],['температура на въздуха','qc'],
+  ['отрасъл на фирмата','nom'],['доволство: „никак … напълно“','ord'],['брой служители във фирма','qd'],['цена на литър мляко','qc']
+];
+const T2NAMES = {nom:'качествен, номинален',ord:'качествен, порядков',qd:'количествен, дискретен',qc:'количествен, непрекъснат'};
+function initT2(){
+  const it = shuffle(T2ITEMS.slice()).slice(0,6);
+  let h='<table class="t"><tr><th class="l">Признак</th><th class="l">Вид</th><th></th></tr>';
+  it.forEach((x,i)=>{ h+=`<tr><td class="l">${x[0]}</td><td class="l"><select id="ex2_s${i}"><option value="">– избери –</option>`+Object.keys(T2NAMES).map(k=>`<option value="${k}">${T2NAMES[k]}</option>`).join('')+`</select></td><td id="ex2_r${i}"></td></tr>`; });
+  h+='</table><button class="b" onclick="checkT2()">Провери</button><button class="b2" onclick="initT2()">Нови признаци</button><span id="ex2_sc" class="score"></span>';
+  show('ex2',h); window.T2CUR=it;
+}
+function checkT2(){
+  let ok=0; T2CUR.forEach((x,i)=>{ const v=$('ex2_s'+i).value, g=v===x[1]; if(g) ok++;
+    $('ex2_r'+i).innerHTML = g?'<span class="ok">✔</span>':`<span class="bad">✘</span> <span class="hint">${T2NAMES[x[1]]}</span>`; });
+  show('ex2_sc',` ${ok} от ${T2CUR.length}`);
+}
+
+/* ================= ТЕМА 3 ================= */
+function tokens(s){ return String(s).split(/[;,\n]+/).map(t=>t.trim()).filter(t=>t.length); }
+function calc3a(){
+  const tk=tokens($('c3a_in').value); if(!tk.length) return err('c3a_out','Няма въведени стойности.');
+  const m=new Map(); tk.forEach(t=>m.set(t,(m.get(t)||0)+1));
+  let keys=[...m.keys()]; const numeric=keys.every(k=>!isNaN(Number(k)));
+  keys.sort(numeric?(a,b)=>a-b:(a,b)=>m.get(b)-m.get(a));
+  const n=tk.length; let cum=0, h=`<div class="res"><p>Брой стойности n = <b>${n}</b>, различни стойности: <b>${keys.length}</b>${numeric?'':' (подредени по честота)'}.</p><table class="t"><tr><th class="l">Стойност</th><th>f</th><th>Дял</th><th>Натрупана f</th><th>Натрупан дял</th><th>Ъгъл в кръгова графика</th></tr>`;
+  keys.forEach(k=>{ const f=m.get(k); cum+=f; h+=`<tr><td class="l">${esc(k)}</td><td>${f}</td><td>${pct(f/n,1)}</td><td>${cum}</td><td>${pct(cum/n,1)}</td><td>${fmt(f/n*360,1)}°</td></tr>`; });
+  h+=`<tr><th class="l">Общо</th><th>${n}</th><th>100%</th><th></th><th></th><th>360°</th></tr></table>`;
+  const mx=Math.max(...keys.map(k=>m.get(k))); h+=`<p>Мода: <b>${keys.filter(k=>m.get(k)===mx).map(esc).join(', ')}</b> (среща се ${mx} пъти).</p>`;
+  if(!numeric) h+='<p class="hint">Колоната „натрупан дял“ има смисъл само ако стойностите имат естествен ред.</p>';
+  h+=svgBars(keys.slice(0,14),keys.slice(0,14).map(k=>m.get(k)),{title:'Абсолютни честоти'})+'</div>';
+  show('c3a_out',h);
+}
+function calc3b(){
+  const x=nums($('c3b_in').value); if(x.length<2) return err('c3b_out','Въведи поне 2 числа.');
+  const mn=Math.min(...x), mx=Math.max(...x), n=x.length;
+  let a=num($('c3b_a').value), h=num($('c3b_h').value), note='';
+  if(isNaN(h)||h<=0){ const k=Math.ceil(1+3.322*Math.log10(n)); const raw=(mx-mn)/k; const p=Math.pow(10,Math.floor(Math.log10(raw))); h=[1,2,2.5,5,10].map(m=>m*p).find(v=>v>=raw); note=`По Стърджес: k = 1 + 3,322·lg ${n} ≈ ${fmt(1+3.322*Math.log10(n),2)} → ${k} интервала; (max − min)/k = ${fmt(raw,3)} → закръглено h = ${fmt(h)}. `; }
+  if(isNaN(a)) { a=Math.floor(mn/h)*h; note+=`Начало: ${fmt(a)}.`; }
+  const bins=[]; for(let lo=a; lo<=mx; lo+=h) bins.push({lo,hi:lo+h,f:0});
+  if(!bins.length) return err('c3b_out','Началото е по-голямо от най-голямата стойност.');
+  x.forEach(v=>{ const i=Math.floor((v-a)/h+1e-9); if(i>=0&&i<bins.length) bins[i].f++; });
+  const out = x.filter(v=>v<a).length;
+  let cum=0, s=`<div class="res"><p>${note}</p><p>Интервалите са от вида [долна; горна): долната граница влиза, горната не.</p><table class="t"><tr><th>Интервал</th><th>Среда</th><th>f</th><th>Дял</th><th>Натрупана f</th><th>Натрупан дял</th></tr>`;
+  bins.forEach(b=>{ cum+=b.f; s+=`<tr><td>${fmt(b.lo)} – ${fmt(b.hi)}</td><td>${fmt((b.lo+b.hi)/2)}</td><td>${b.f}</td><td>${pct(b.f/n,1)}</td><td>${cum}</td><td>${pct(cum/n,1)}</td></tr>`; });
+  s+='</table>';
+  if(out) s+=`<p class="bad">${out} стойности са под началото и не са включени.</p>`;
+  const gm=sum(bins.map(b=>(b.lo+b.hi)/2*b.f))/sum(bins.map(b=>b.f));
+  s+=`<p>Средна от групираните данни (по средите на интервалите): <b>${fmt(gm,2)}</b>; точната средна от суровите данни: <b>${fmt(mean(x),2)}</b>. Разликата идва от групирането.</p>`;
+  s+=svgBars(bins.map(b=>fmt(b.lo)+'–'+fmt(b.hi)),bins.map(b=>b.f),{title:'Хистограма (абсолютни честоти)'})+'</div>';
+  show('c3b_out',s);
+}
+function initT3tab(){
+  const R=['Българи','Чужденци',''], C=['Хотел','Къща за гости',''], V=[[120,80,''],[150,50,''],['','','']];
+  let h='<tr><th></th>'+C.map((c,j)=>`<th><input type="text" class="sm" id="c3c_c${j}" value="${c}" placeholder="(колона)"></th>`).join('')+'</tr>';
+  R.forEach((r,i)=>{ h+=`<tr><td><input type="text" class="sm" id="c3c_r${i}" value="${r}" placeholder="(ред)"></td>`+V[i].map((v,j)=>`<td><input type="text" class="sm" id="c3c_v${i}${j}" value="${v}"></td>`).join('')+'</tr>'; });
+  $('c3c_tab').innerHTML=h;
+}
+function calc3c(){
+  const rows=[],cols=[];
+  for(let i=0;i<3;i++) if($('c3c_r'+i).value.trim()) rows.push(i);
+  for(let j=0;j<3;j++) if($('c3c_c'+j).value.trim()) cols.push(j);
+  if(rows.length<2||cols.length<2) return err('c3c_out','Нужни са поне 2 реда и 2 колони с имена.');
+  const V=rows.map(i=>cols.map(j=>num($('c3c_v'+i+j).value)));
+  if(V.flat().some(v=>isNaN(v)||v<0)) return err('c3c_out','Попълни всички клетки с неотрицателни числа.');
+  const rn=rows.map(i=>esc($('c3c_r'+i).value)), cn=cols.map(j=>esc($('c3c_c'+j).value));
+  const rs=V.map(r=>sum(r)), cs=cols.map((_,j)=>sum(V.map(r=>r[j]))), T=sum(rs);
+  const tbl=(title,f)=>{ let s=`<h4>${title}</h4><table class="t"><tr><th></th>${cn.map(c=>`<th>${c}</th>`).join('')}<th>Общо</th></tr>`;
+    V.forEach((r,i)=>{ s+=`<tr><td class="l">${rn[i]}</td>${r.map((v,j)=>`<td>${f(v,i,j)}</td>`).join('')}<td>${f(rs[i],i,-1)}</td></tr>`; });
+    s+=`<tr><th class="l">Общо</th>${cs.map((v,j)=>`<th>${f(v,-1,j)}</th>`).join('')}<th>${f(T,-1,-1)}</th></tr></table>`; return s; };
+  let h='<div class="res">';
+  h+=tbl('Броеве с общи суми',v=>fmt(v));
+  h+=tbl('% от общия брой',v=>pct(v/T,1));
+  h+=tbl('% по редове (всеки ред = 100%)',(v,i)=>i<0?pct((v)/T,1):pct(v/rs[i],1));
+  h+=tbl('% по колони (всяка колона = 100%)',(v,i,j)=>j<0?pct(v/T,1):pct(v/cs[j],1));
+  h+=`<p>Как се чете: <b>${pct(V[0][0]/rs[0],1)}</b> от „${rn[0]}“ са „${cn[0]}“, т.е. P(${cn[0]} | ${rn[0]}) = ${fmt(V[0][0])}/${fmt(rs[0])} = ${fmt(V[0][0]/rs[0],3)}.<br>
+  А <b>${pct(V[0][0]/cs[0],1)}</b> от „${cn[0]}“ са „${rn[0]}“, т.е. P(${rn[0]} | ${cn[0]}) = ${fmt(V[0][0])}/${fmt(cs[0])} = ${fmt(V[0][0]/cs[0],3)}.</p>`;
+  const exp=rs[0]*cs[0]/T;
+  h+=`<p>Ако двата признака бяха независими, в първата клетка бихме очаквали ${fmt(rs[0])}·${fmt(cs[0])}/${fmt(T)} = ${fmt(exp,1)}, а имаме ${fmt(V[0][0])}. ${Math.abs(exp-V[0][0])/Math.max(exp,1)<0.05?'Разликата е малка – признаците изглеждат почти независими.':'Има разлика – признаците изглеждат свързани.'}</p></div>`;
+  show('c3c_out',h);
+}
+regEx('ex3',()=>{
+  const ctx=pick([['Бургас','Варна','летуващи с деца','без деца'],['мъже','жени','пушачи','непушачи'],['малки фирми','големи фирми','с онлайн продажби','без онлайн продажби'],['град','село','с интернет','без интернет']]);
+  const a=rnd(40,160),b=rnd(40,160),c=rnd(40,160),d=rnd(40,160), r1=a+b, c1=a+c, T=a+b+c+d;
+  return {q:`<table class="t"><tr><th></th><th>${ctx[2]}</th><th>${ctx[3]}</th></tr><tr><td class="l">${ctx[0]}</td><td>${a}</td><td>${b}</td></tr><tr><td class="l">${ctx[1]}</td><td>${c}</td><td>${d}</td></tr></table>
+  <p>а) Какъв процент от всички са „${ctx[0]}“ и „${ctx[2]}“ едновременно?<br>б) Какъв процент от „${ctx[0]}“ са „${ctx[2]}“?<br>в) Какъв процент от „${ctx[2]}“ са „${ctx[0]}“?</p><p class="hint">Отговорите в проценти, с точност до 0,1.</p>`,
+   parts:[{label:'а)',ans:a/T*100,tol:0.11,unit:'%'},{label:'б)',ans:a/r1*100,tol:0.11,unit:'%'},{label:'в)',ans:a/c1*100,tol:0.11,unit:'%'}],
+   sol:`Общо: ${T}. а) ${a}/${T} = ${pct(a/T,1)}. б) Знаменателят е редът „${ctx[0]}“: ${a}/${r1} = ${pct(a/r1,1)}. в) Знаменателят е колоната „${ctx[2]}“: ${a}/${c1} = ${pct(a/c1,1)}.`};
+});
+function initT3graphs(){
+  $('g3_bad').innerHTML=svgBars(['2024','2025'],[96,100],{min:94,max:100.5,w:260,h:200,color:'#c2410c'});
+  $('g3_good').innerHTML=svgBars(['2024','2025'],[96,100],{min:0,max:110,w:260,h:200});
+}
+
+/* ================= ТЕМА 4 ================= */
+function calc4r1(){ const a=num($('c4r_a').value), b=num($('c4r_b').value); if(isNaN(a)||isNaN(b)||a===0) return err('c4r1_out','Въведи две числа, старото различно от 0.');
+  show('c4r1_out',`<div class="res">Абсолютно изменение: ${fmt(b)} − ${fmt(a)} = <b>${fmt(b-a)}</b><br>Индекс: ${fmt(b)}/${fmt(a)} = <b>${fmt(b/a,4)}</b> (${pct(b/a,2)})<br>Изменение: (${fmt(b)} − ${fmt(a)})/${fmt(a)} × 100 = <b>${fmt((b-a)/a*100,2)}%</b><br><span class="hint">Обратно – от ${fmt(b)} към ${fmt(a)} – изменението е ${fmt((a-b)/b*100,2)}%, а не ${fmt(-(b-a)/a*100,2)}%.</span></div>`); }
+function calc4r2(){ const a=num($('c4r_p1').value), b=num($('c4r_p2').value); if(isNaN(a)||isNaN(b)||a===0) return err('c4r2_out','Въведи два процента.');
+  show('c4r2_out',`<div class="res">Разлика: ${fmt(b)}% − ${fmt(a)}% = <b>${fmt(b-a,2)} процентни пункта</b><br>Относително изменение: (${fmt(b)} − ${fmt(a)})/${fmt(a)} × 100 = <b>${fmt((b-a)/a*100,2)}%</b></div>`); }
+function calc4r3(){ const c=num($('c4r_c').value), n=num($('c4r_n').value); if(isNaN(c)||isNaN(n)||n<=0) return err('c4r3_out','Въведи брой и население.');
+  show('c4r3_out',`<div class="res">На човек: ${fmt(c)}/${fmt(n)} = <b>${fmt(c/n,6)}</b><br>На 1 000 души (‰): <b>${fmt(c/n*1000,2)}</b><br>На 100 000 души: <b>${fmt(c/n*100000,1)}</b><br>Като процент: <b>${fmt(c/n*100,3)}%</b></div>`); }
+function stats(x,ddof){
+  const n=x.length, s=sorted(x), m=mean(x), me=median(x), md=modes(x), v=variance(x,ddof), sd=Math.sqrt(v);
+  return {n,s,m,me,md,v,sd,mn:s[0],mx:s[n-1],q1:quantInc(x,.25),q3:quantInc(x,.75),sum:sum(x)};
+}
+function calc4a(){
+  const x=nums($('c4a_in').value); if(x.length<2) return err('c4a_out','Въведи поне 2 числа.');
+  const dd=+document.querySelector('input[name=ddof]:checked').value, S=stats(x,dd), p=num($('c4a_p').value);
+  const as=3*(S.m-S.me)/S.sd, cv=S.sd/S.m*100;
+  let h=`<div class="res"><p>Подредени: ${S.s.map(v=>fmt(v)).join('; ')}</p><table class="t">
+  <tr><td class="l">Брой n</td><td>${S.n}</td><td class="l hint">сбор ${fmt(S.sum)}</td></tr>
+  <tr><td class="l">Средна x̄</td><td><b>${fmt(S.m)}</b></td><td class="l hint">${fmt(S.sum)} / ${S.n}</td></tr>
+  <tr><td class="l">Медиана Me</td><td><b>${fmt(S.me)}</b></td><td class="l hint">${S.n%2?`${(S.n+1)/2}-ата стойност`:`средата на ${S.n/2}-ата и ${S.n/2+1}-ата`}</td></tr>
+  <tr><td class="l">Мода Mo</td><td><b>${S.md.vals.length?S.md.vals.map(v=>fmt(v)).join('; '):'няма'}</b></td><td class="l hint">${S.md.vals.length?'среща се '+S.md.f+' пъти':'всички стойности се срещат по веднъж'}</td></tr>
+  <tr><td class="l">Минимум / максимум</td><td>${fmt(S.mn)} / ${fmt(S.mx)}</td><td></td></tr>
+  <tr><td class="l">Размах R</td><td>${fmt(S.mx-S.mn)}</td><td></td></tr>
+  <tr><td class="l">Q1 / Q3</td><td>${fmt(S.q1)} / ${fmt(S.q3)}</td><td class="l hint">метод на Excel QUARTILE.INC</td></tr>
+  <tr><td class="l">Междуквартилен размах</td><td>${fmt(S.q3-S.q1)}</td><td></td></tr>`;
+  if(!isNaN(p)&&p>=0&&p<=100) h+=`<tr><td class="l">${fmt(p)}-и процентил</td><td>${fmt(quantInc(x,p/100))}</td><td class="l hint">PERCENTILE.INC</td></tr>`;
+  h+=`<tr><td class="l">Дисперсия (÷${dd?'n−1':'n'})</td><td>${fmt(S.v,4)}</td><td></td></tr>
+  <tr><td class="l">Стандартно отклонение</td><td><b>${fmt(S.sd)}</b></td><td class="l hint">${dd?'s, делене на n − 1':'σ, делене на n'}</td></tr>
+  <tr><td class="l">Коефициент на вариация</td><td>${S.m!==0?fmt(cv,2)+'%':'–'}</td><td class="l hint">${S.m<=0?'при средна ≤ 0 няма смисъл':(cv<=35?'еднородна съвкупност':'нееднородна съвкупност')}</td></tr>
+  <tr><td class="l">Асиметрия на Пирсън</td><td>${fmt(as,3)}</td><td class="l hint">${Math.abs(as)<0.1?'почти симетрично':as>0?'дясна (положителна) асиметрия':'лява (отрицателна) асиметрия'}</td></tr></table>`;
+  h+=`<details><summary>Как се смята σ стъпка по стъпка</summary><table class="t"><tr><th>x</th><th>x − x̄</th><th>(x − x̄)²</th></tr>${x.map(v=>`<tr><td>${fmt(v)}</td><td>${fmt(v-S.m,3)}</td><td>${fmt((v-S.m)**2,4)}</td></tr>`).join('')}<tr><th>Σ</th><th>0</th><th>${fmt(S.v*(S.n-dd),4)}</th></tr></table>
+  <p>σ² = ${fmt(S.v*(S.n-dd),4)} / ${S.n-dd} = ${fmt(S.v,4)}; σ = √${fmt(S.v,4)} = ${fmt(S.sd)}</p></details></div>`;
+  show('c4a_out',h);
+}
+function calc4b(){
+  const lines=$('c4b_in').value.split('\n').map(l=>nums(l)).filter(a=>a.length>=2);
+  if(lines.length<1) return err('c4b_out','Всеки ред: стойност и честота.');
+  const X=lines.map(a=>a[0]), F=lines.map(a=>a[1]), n=sum(F); if(n<=0) return err('c4b_out','Честотите трябва да са положителни.');
+  const dd=+document.querySelector('input[name=ddof]:checked').value;
+  const m=sum(X.map((x,i)=>x*F[i]))/n, v=sum(X.map((x,i)=>F[i]*(x-m)**2))/(n-dd), sd=Math.sqrt(v);
+  const order=X.map((x,i)=>i).sort((a,b)=>X[a]-X[b]); let cum=0, me=null; const half=n/2;
+  // медиана по натрупаните честоти
+  const all=[]; order.forEach(i=>{ for(let k=0;k<F[i]&&all.length<=200000;k++) all.push(X[i]); });
+  me = all.length===n? median(all) : null;
+  const mf=Math.max(...F), mo=X.filter((x,i)=>F[i]===mf);
+  let h=`<div class="res"><table class="t"><tr><th>x</th><th>f</th><th>x·f</th><th>Натрупана f</th></tr>`;
+  order.forEach(i=>{ cum+=F[i]; h+=`<tr><td>${fmt(X[i])}</td><td>${fmt(F[i])}</td><td>${fmt(X[i]*F[i])}</td><td>${fmt(cum)}</td></tr>`; });
+  h+=`<tr><th>Σ</th><th>${fmt(n)}</th><th>${fmt(m*n)}</th><th></th></tr></table>
+  <p>Претеглена средна: x̄ = ${fmt(m*n)} / ${fmt(n)} = <b>${fmt(m)}</b></p>
+  <p>Медиана: ${me===null?'(твърде много стойности)':`<b>${fmt(me)}</b> – първата стойност, при която натрупаната честота достига ${fmt(half)} (половината)`}</p>
+  <p>Мода: <b>${mo.map(v=>fmt(v)).join('; ')}</b> (най-голяма честота ${fmt(mf)})</p>
+  <p>Стандартно отклонение (÷${dd?'n−1':'n'}): <b>${fmt(sd)}</b>, коефициент на вариация: ${fmt(sd/m*100,2)}%</p></div>`;
+  show('c4b_out',h);
+}
+regEx('ex4a',()=>{
+  const n=pick([5,6,7,8]), x=[]; for(let i=0;i<n;i++) x.push(rnd(2,30));
+  const S=stats(x,0);
+  return {q:`<p>Брой туристически агенции в ${n} малки общини: <b>${x.join('; ')}</b>.</p><p>Намери средната, медианата и стандартното отклонение (делене на n). С точност до 0,01.</p>`,
+   parts:[{label:'x̄ =',ans:S.m,tol:0.011},{label:'Me =',ans:S.me,tol:0.011},{label:'σ =',ans:S.sd,tol:0.011}],
+   sol:`Подредени: ${S.s.join('; ')}. x̄ = ${S.sum}/${n} = ${fmt(S.m,3)}. Me = ${n%2?`${(n+1)/2}-ата стойност = ${fmt(S.me)}`:`(${S.s[n/2-1]} + ${S.s[n/2]})/2 = ${fmt(S.me)}`}. Σ(x − x̄)² = ${fmt(S.v*n,3)}; σ² = ${fmt(S.v*n,3)}/${n} = ${fmt(S.v,4)}; σ = ${fmt(S.sd,3)}.`};
+});
+regEx('ex4b',()=>{
+  const p1=rndf(3,15,1); let p2=rndf(3,15,1); while(Math.abs(p2-p1)<0.4) p2=rndf(3,15,1);
+  const what=pick(['Безработицата в областта','Делът на хората, които пазаруват онлайн,','Коефициентът на бедност','Делът на младите без работа и образование']);
+  return {q:`<p>${what} е бил ${fmt(p1,1)}%, а сега е ${fmt(p2,1)}%.</p><p>а) С колко процентни пункта се е изменил? б) С колко процента се е изменил? (с точност до 0,1; намаление с минус)</p>`,
+   parts:[{label:'а)',ans:p2-p1,tol:0.051,unit:'п.п.'},{label:'б)',ans:(p2-p1)/p1*100,tol:0.11,unit:'%'}],
+   sol:`а) ${fmt(p2,1)} − ${fmt(p1,1)} = ${fmt(p2-p1,1)} п.п. б) (${fmt(p2,1)} − ${fmt(p1,1)})/${fmt(p1,1)} × 100 = ${fmt((p2-p1)/p1*100,1)}%.`};
+});
+
+/* ================= ТЕМА 5 ================= */
+function calc5(){
+  const rows=$('c5_in').value.split('\n').map(l=>l.trim()).filter(l=>l).map(l=>{ const p=l.split(/[\s;\t]+/); return p.length>=2?[p[0],num(p.slice(1).join(''))]:[null,num(p[0])]; });
+  if(rows.length<2||rows.some(r=>isNaN(r[1]))) return err('c5_out','Всеки ред: период и стойност (поне два реда).');
+  rows.forEach((r,i)=>{ if(r[0]===null) r[0]=String(i+1); });
+  const y=rows.map(r=>r[1]), y1=y[0], n=y.length;
+  let h=`<div class="res"><table class="t"><tr><th>Период</th><th>Стойност</th><th>Прираст верижен</th><th>Прираст базисен</th><th>Индекс верижен</th><th>Индекс базисен</th><th>Темп на прираст верижен</th></tr>`;
+  rows.forEach((r,i)=>{ h+= i===0? `<tr><td>${esc(r[0])}</td><td>${fmt(r[1])}</td><td>–</td><td>–</td><td>–</td><td>100%</td><td>–</td></tr>`
+    : `<tr><td>${esc(r[0])}</td><td>${fmt(r[1])}</td><td>${fmt(y[i]-y[i-1])}</td><td>${fmt(y[i]-y1)}</td><td>${pct(y[i]/y[i-1],1)}</td><td>${pct(y[i]/y1,1)}</td><td>${fmt((y[i]/y[i-1]-1)*100,1)}%</td></tr>`; });
+  const k=Math.pow(y[n-1]/y1,1/(n-1));
+  h+=`</table><p>Среден абсолютен прираст: (${fmt(y[n-1])} − ${fmt(y1)})/${n-1} = <b>${fmt((y[n-1]-y1)/(n-1),2)}</b> на период.</p>
+  <p>Среден темп на растеж: (${fmt(y[n-1])}/${fmt(y1)})<sup>1/${n-1}</sup> = <b>${fmt(k,4)}</b>, т.е. средно <b>${fmt((k-1)*100,2)}%</b> на период.</p>
+  <p class="hint">Проверка: ${fmt(y1)} × ${fmt(k,4)}<sup>${n-1}</sup> ≈ ${fmt(y1*Math.pow(k,n-1),2)}.</p>`;
+  h+=svgBars(rows.map(r=>r[0]),y,{title:'Динамичен ред'})+'</div>';
+  show('c5_out',h);
+}
+regEx('ex5',()=>{
+  const y0=rnd(80,200), g1=rndf(-8,15,1), g2=rndf(-8,15,1), g3=rndf(-8,15,1);
+  const y1=y0*(1+g1/100), y2=y1*(1+g2/100), y3=y2*(1+g3/100), base=y3/y0, avg=Math.pow(base,1/3);
+  const thing=pick(['Цената на кошница стоки','Продажбите на фирмата','Износът на областта','Нощувките в курорта']);
+  return {q:`<p>${thing} се е изменила(и) три поредни години с ${fmt(g1,1)}%, ${fmt(g2,1)}% и ${fmt(g3,1)}%.</p><p>а) С колко процента общо за трите години (базисен темп на прираст)? б) Какъв е средногодишният темп на прираст? С точност до 0,1%.</p>`,
+   parts:[{label:'а)',ans:(base-1)*100,tol:0.11,unit:'%'},{label:'б)',ans:(avg-1)*100,tol:0.11,unit:'%'}],
+   sol:`Коефициентите се умножават: ${fmt(1+g1/100,3)} · ${fmt(1+g2/100,3)} · ${fmt(1+g3/100,3)} = ${fmt(base,4)} → ${fmt((base-1)*100,1)}%. Средногодишно: ${fmt(base,4)}<sup>1/3</sup> = ${fmt(avg,4)} → ${fmt((avg-1)*100,1)}%. Сборът ${fmt(g1+g2+g3,1)}% не е верният отговор.`};
+});
+
+/* ================= ТЕМА 6 ================= */
+function calc6c(){ const n=Math.round(num($('c6c_n').value)), k=Math.round(num($('c6c_k').value));
+  if(isNaN(n)||isNaN(k)||n<0||k<0||k>n||n>170) return err('c6c_out','Нужно е 0 ≤ k ≤ n ≤ 170.');
+  show('c6c_out',`<div class="res">n! = ${n}! = <b>${fmt(fact(n),0)}</b><br>Вариации (редът има значение): V(${n},${k}) = ${n}!/(${n}−${k})! = <b>${fmt(perm(n,k),0)}</b><br>Комбинации (редът няма значение): C(${n},${k}) = ${n}!/(${k}!·${n-k}!) = <b>${fmt(comb(n,k),0)}</b></div>`); }
+function calc6e(){
+  const a=num($('c6e_a').value), b=num($('c6e_b').value), ab=num($('c6e_ab').value);
+  if([a,b,ab].some(v=>isNaN(v)||v<0||v>1)) return err('c6e_out','Вероятностите са между 0 и 1.');
+  if(ab>Math.min(a,b)+1e-12||a+b-ab>1+1e-12) return err('c6e_out','Невъзможни стойности: P(A ∩ B) не може да е по-голямо от P(A) или P(B), а P(A ∪ B) не може да е над 1.');
+  const ind=Math.abs(ab-a*b)<1e-9;
+  show('c6e_out',`<div class="res">P(A ∪ B) = ${fmt(a)} + ${fmt(b)} − ${fmt(ab)} = <b>${fmt(a+b-ab,4)}</b><br>
+  P(нито А, нито Б) = 1 − P(A ∪ B) = <b>${fmt(1-(a+b-ab),4)}</b><br>
+  P(само А) = ${fmt(a)} − ${fmt(ab)} = ${fmt(a-ab,4)}; P(само Б) = ${fmt(b-ab,4)}<br>
+  P(A | B) = ${fmt(ab)}/${fmt(b)} = <b>${b>0?fmt(ab/b,4):'–'}</b>; P(B | A) = <b>${a>0?fmt(ab/a,4):'–'}</b><br>
+  P(A)·P(B) = ${fmt(a*b,4)} ${ind?'= P(A ∩ B) → събитията са <b>независими</b>':'≠ P(A ∩ B) → събитията са <b>зависими</b>'}${ab===0?'; освен това са <b>несъвместими</b>':''}.
+  ${vennSvg(a,b,ab)}</div>`);
+}
+function vennSvg(a,b,ab){ return `<svg viewBox="0 0 360 170" width="100%" style="max-width:360px"><rect x="2" y="2" width="356" height="166" fill="#fafbfd" stroke="#c9d1dd"/><circle cx="140" cy="85" r="62" fill="#4a7fd4" fill-opacity=".35" stroke="#16325c"/><circle cx="220" cy="85" r="62" fill="#c2410c" fill-opacity=".3" stroke="#7c2d12"/>
+  <text x="105" y="90" font-size="14" text-anchor="middle">${fmt(a-ab,3)}</text><text x="180" y="90" font-size="14" text-anchor="middle">${fmt(ab,3)}</text><text x="255" y="90" font-size="14" text-anchor="middle">${fmt(b-ab,3)}</text>
+  <text x="100" y="30" font-size="14">A</text><text x="250" y="30" font-size="14">B</text><text x="320" y="158" font-size="12" text-anchor="end">извън: ${fmt(1-(a+b-ab),3)}</text></svg>`; }
+function calc6b(){
+  const G=[]; for(let i=1;i<=3;i++){ const nm=$('c6b_n'+i).value.trim(), p=num($('c6b_p'+i).value), q=num($('c6b_q'+i).value); if(nm||!isNaN(p)) { if(isNaN(p)||isNaN(q)) return err('c6b_out','Попълни дяла и процента за всяка група.'); G.push({nm:esc(nm||('група '+i)),p,q}); } }
+  if(G.length<2) return err('c6b_out','Нужни са поне 2 групи.');
+  const sp=sum(G.map(g=>g.p)); if(Math.abs(sp-100)>0.01) return err('c6b_out',`Дяловете на групите дават ${fmt(sp,2)}%, а трябва 100%.`);
+  G.forEach(g=>{ g.N=1000*g.p/100; g.D=g.N*g.q/100; }); const D=sum(G.map(g=>g.D));
+  let h=`<div class="res"><p><b>Таблица от 1000:</b></p><table class="t"><tr><th class="l">Група</th><th>Брой от 1000</th><th>със D</th><th>без D</th></tr>`;
+  G.forEach(g=>{ h+=`<tr><td class="l">${g.nm}</td><td>${fmt(g.N,2)}</td><td>${fmt(g.D,2)}</td><td>${fmt(g.N-g.D,2)}</td></tr>`; });
+  h+=`<tr><th class="l">Общо</th><th>1000</th><th>${fmt(D,2)}</th><th>${fmt(1000-D,2)}</th></tr></table>
+  <p><b>Пълна вероятност:</b> P(D) = ${G.map(g=>`${fmt(g.p/100,3)}·${fmt(g.q/100,3)}`).join(' + ')} = <b>${fmt(D/1000,4)}</b></p><p><b>Бейс:</b></p><ul>`;
+  G.forEach(g=>{ h+=`<li>P(${g.nm} | D) = ${fmt(g.D,2)}/${fmt(D,2)} = <b>${D>0?fmt(g.D/D,4):'–'}</b>; P(${g.nm} | без D) = ${fmt(g.N-g.D,2)}/${fmt(1000-D,2)} = ${fmt((g.N-g.D)/(1000-D),4)}</li>`; });
+  show('c6b_out',h+'</ul></div>');
+}
+function calc6n(){
+  const n=Math.round(num($('c6n_n').value)), p=num($('c6n_p').value), k=Math.round(num($('c6n_k').value));
+  if(isNaN(n)||n<1||n>200||isNaN(p)||p<0||p>1||isNaN(k)||k<0||k>n) return err('c6n_out','Нужно е 1 ≤ n ≤ 200, 0 ≤ p ≤ 1, 0 ≤ k ≤ n.');
+  let le=0; for(let i=0;i<=k;i++) le+=binom(n,i,p); const eq=binom(n,k,p);
+  let h=`<div class="res">P(X = ${k}) = C(${n},${k})·${fmt(p)}<sup>${k}</sup>·${fmt(1-p)}<sup>${n-k}</sup> = ${fmt(comb(n,k),0)}·${fmt(Math.pow(p,k),6)}·${fmt(Math.pow(1-p,n-k),6)} = <b>${fmt(eq,4)}</b><br>
+  P(X ≤ ${k}) = <b>${fmt(le,4)}</b> · P(X &lt; ${k}) = ${fmt(le-eq,4)}<br>P(X ≥ ${k}) = 1 − P(X ≤ ${k-1}) = <b>${fmt(1-le+eq,4)}</b> · P(X &gt; ${k}) = ${fmt(1-le,4)}<br>
+  P(X ≥ 1) = 1 − ${fmt(1-p)}<sup>${n}</sup> = ${fmt(1-Math.pow(1-p,n),4)}<br>Очакван брой E(X) = n·p = <b>${fmt(n*p,3)}</b>, σ = √(n·p·(1−p)) = ${fmt(Math.sqrt(n*p*(1-p)),3)}`;
+  if(n<=20){ const ks=[...Array(n+1).keys()]; h+=svgBars(ks.map(String),ks.map(i=>binom(n,i,p)),{title:'P(X = k)'}); }
+  show('c6n_out',h+'</div>');
+}
+regEx('ex6a',()=>{
+  const ctx=pick([['партида от фабрика А','партида от фабрика Б','дефектен продукт'],['клиент на оператор А','клиент на оператор Б','клиент със смартфон'],['турист от Германия','турист от Румъния','турист, отседнал в хотел'],['ябълки от овощна градина А','ябълки от градина Б','повредена ябълка']]);
+  const pa=pick([30,40,55,60,65,70]), qa=rnd(2,30), qb=rnd(2,30), pb=100-pa, d=pa*qa+pb*qb;
+  return {q:`<p>${pa}% са ${ctx[0]}, останалите ${pb}% са ${ctx[1]}. Сред първите ${qa}% са „${ctx[2]}“, сред вторите – ${qb}%.</p><p>а) Каква е вероятността случаен обект да е „${ctx[2]}“? б) Ако е „${ctx[2]}“, каква е вероятността да е ${ctx[0]}? (до 0,001)</p>`,
+   parts:[{label:'а)',ans:d/10000,tol:0.0011},{label:'б)',ans:pa*qa/d,tol:0.0011}],
+   sol:`От 1000: ${pa*10} и ${pb*10}. Със свойството: ${fmt(pa*qa/10,1)} + ${fmt(pb*qb/10,1)} = ${fmt(d/10,1)}. а) ${fmt(d/10,1)}/1000 = ${fmt(d/10000,3)}. б) ${fmt(pa*qa/10,1)}/${fmt(d/10,1)} = ${fmt(pa*qa/d,3)}.`};
+});
+regEx('ex6b',()=>{
+  const n=rnd(5,12), p=pick([0.1,0.15,0.2,0.25,0.3,0.4,0.6,0.7,0.8,0.9]), k=rnd(1,Math.min(n-1,5));
+  let le=0; for(let i=0;i<k;i++) le+=binom(n,i,p);
+  const ctx=pick([['една лампа от партидата да е дефектна','лампи','дефектните'],['един посетител на онлайн магазина да купи нещо','посетители','купилите'],['едно семе да покълне','семена','покълналите'],['едно домакинство да има климатик','домакинства','домакинствата с климатик']]);
+  return {q:`<p>Вероятността ${ctx[0]} е ${fmt(p)}. Избираме случайно и независимо ${n} ${ctx[1]}. X е броят на ${ctx[2]}.</p><p>а) P(X = ${k}) = ? б) P(X ≥ ${k}) = ? (до 0,001)</p>`,
+   parts:[{label:'а)',ans:binom(n,k,p),tol:0.0011},{label:'б)',ans:1-le,tol:0.0011}],
+   sol:`а) C(${n},${k})·${fmt(p)}<sup>${k}</sup>·${fmt(1-p)}<sup>${n-k}</sup> = ${comb(n,k)}·${fmt(Math.pow(p,k),5)}·${fmt(Math.pow(1-p,n-k),5)} = ${fmt(binom(n,k,p),4)}. б) 1 − P(X ≤ ${k-1}) = 1 − ${fmt(le,4)} = ${fmt(1-le,4)}. В Excel: =1-BINOM.DIST(${k-1};${n};${fmt(p)};TRUE).`};
+});
+
+/* ================= ТЕМА 7 ================= */
+function rngInput(id){ const t=$(id).value.trim(); if(!t) return null; const v=num(t); return isNaN(v)?NaN:v; }
+function calc7(){
+  const m=num($('c7_m').value), s=num($('c7_s').value); let a=rngInput('c7_a'), b=rngInput('c7_b');
+  if(isNaN(m)||isNaN(s)||s<=0||Number.isNaN(a)||Number.isNaN(b)) return err('c7_out','Въведи μ, σ &gt; 0 и поне една граница.');
+  if(a===null&&b===null) return err('c7_out','Въведи поне една граница.');
+  const A=a===null?-Infinity:a, B=b===null?Infinity:b; if(A>=B) return err('c7_out','Долната граница трябва да е по-малка от горната.');
+  const za=(A-m)/s, zb=(B-m)/s, P=Phi(zb)-Phi(za);
+  let h='<div class="res">';
+  if(a!==null) h+=`z<sub>a</sub> = (${fmt(a)} − ${fmt(m)})/${fmt(s)} = <b>${fmt(za,3)}</b>, Φ(${fmt(za,2)}) = ${fmt(Phi(za),4)}<br>`;
+  if(b!==null) h+=`z<sub>b</sub> = (${fmt(b)} − ${fmt(m)})/${fmt(s)} = <b>${fmt(zb,3)}</b>, Φ(${fmt(zb,2)}) = ${fmt(Phi(zb),4)}<br>`;
+  const txt = a===null?`P(X &lt; ${fmt(b)}) = Φ(z<sub>b</sub>)`: b===null?`P(X &gt; ${fmt(a)}) = 1 − Φ(z<sub>a</sub>)`:`P(${fmt(a)} &lt; X &lt; ${fmt(b)}) = Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)`;
+  h+=`${txt} = <b>${fmt(P,4)}</b> (${pct(P,2)})`+svgNormal(m,s,A,B)+'</div>';
+  show('c7_out',h);
+}
+function calc7i(){
+  const m=num($('c7i_m').value), s=num($('c7i_s').value); let p=num($('c7i_p').value); if(p>1&&p<100) p/=100;
+  if(isNaN(m)||isNaN(s)||s<=0||isNaN(p)||p<=0||p>=1) return err('c7i_out','Въведи μ, σ &gt; 0 и вероятност между 0 и 1.');
+  const z=PhiInv(p), x=m+z*s;
+  show('c7i_out',`<div class="res">Търсим z с Φ(z) = ${fmt(p,4)}: z = <b>${fmt(z,3)}</b>${p<0.5?` (от таблицата: Φ(${fmt(-z,3)}) = ${fmt(1-p,4)}, после знак минус)`:''}<br>x = μ + z·σ = ${fmt(m)} + (${fmt(z,3)})·${fmt(s)} = <b>${fmt(x,3)}</b><br>Значи ${pct(p,2)} от стойностите са под ${fmt(x,3)}, а ${pct(1-p,2)} – над нея.${svgNormal(m,s,-Infinity,x)}</div>`);
+}
+function phiTable(){
+  let h='<table class="t"><tr><th>z</th>'+[...Array(10).keys()].map(j=>`<th>0,0${j}</th>`).join('')+'</tr>';
+  for(let r=0;r<=34;r++){ const z0=r/10; h+=`<tr><th>${fmt(z0,1).includes(',')?fmt(z0,1):fmt(z0,1)+',0'}</th>`+[...Array(10).keys()].map(j=>`<td>${Phi(z0+j/100).toFixed(4).replace('.',',')}</td>`).join('')+'</tr>'; }
+  $('phiTable').innerHTML=h+'</table>';
+}
+regEx('ex7',()=>{
+  const ctx=pick([['Теглото на хляб','г',500,rnd(8,20)],['Времето за доставка','мин',rnd(30,50),rnd(5,10)],['Дневният разход на вода в домакинство','л',rnd(120,180),rnd(15,30)],['Ръстът на момчетата в XI клас','см',rnd(172,180),rnd(5,8)],['Месечният разход за ток','€',rnd(45,70),rnd(8,14)]]);
+  const [nm,u,m,s]=ctx; const z1=rndf(-2,-0.2,1), z2=rndf(0.2,2,1); const a=Math.round(m+z1*s), b=Math.round(m+z2*s);
+  const P1=1-Phi((b-m)/s), P2=Phi((b-m)/s)-Phi((a-m)/s);
+  return {q:`<p>${nm} е нормално разпределен(о) със средна ${m} ${u} и стандартно отклонение ${s} ${u}.</p><p>а) P(X &gt; ${b}) = ? б) P(${a} &lt; X &lt; ${b}) = ? (до 0,001; Excel или таблицата)</p>`,
+   parts:[{label:'а)',ans:P1,tol:0.0021},{label:'б)',ans:P2,tol:0.0021}],
+   sol:`z за ${b}: (${b} − ${m})/${s} = ${fmt((b-m)/s,3)}; z за ${a}: (${a} − ${m})/${s} = ${fmt((a-m)/s,3)}. а) 1 − Φ(${fmt((b-m)/s,2)}) = ${fmt(P1,4)}. б) Φ(${fmt((b-m)/s,2)}) − Φ(${fmt((a-m)/s,2)}) = ${fmt(Phi((b-m)/s),4)} − ${fmt(Phi((a-m)/s),4)} = ${fmt(P2,4)}. Excel: =NORM.DIST(${b};${m};${s};TRUE)-NORM.DIST(${a};${m};${s};TRUE).`};
+});
+
+/* ================= ТЕМА 8 ================= */
+function reg(x,y){
+  const n=x.length, mx=mean(x), my=mean(y), sx=Math.sqrt(variance(x,0)), sy=Math.sqrt(variance(y,0));
+  const cov=sum(x.map((v,i)=>(v-mx)*(y[i]-my)))/n, r=cov/(sx*sy);
+  return {n,mx,my,sx,sy,cov,r,byx:cov/(sx*sx),bxy:cov/(sy*sy)};
+}
+let SCAT=0;
+function calc8(){
+  const L=$('c8_in').value.split('\n').map(l=>nums(l)).filter(a=>a.length>=2); if(L.length<3) return err('c8_out','Нужни са поне 3 реда с по две числа.');
+  const x=L.map(a=>a[0]), y=L.map(a=>a[1]), R=reg(x,y); if(!R.sx||!R.sy) return err('c8_out','x или y е константа – няма корелация.');
+  const a=R.my-R.byx*R.mx, x0=num($('c8_x0').value); const ar=Math.abs(R.r);
+  let h=`<div class="res"><table class="t">
+  <tr><td class="l">x̄, ȳ</td><td>${fmt(R.mx)}; ${fmt(R.my)}</td></tr><tr><td class="l">σ<sub>x</sub>, σ<sub>y</sub> (÷n)</td><td>${fmt(R.sx)}; ${fmt(R.sy)}</td></tr>
+  <tr><td class="l">Ковариация</td><td>${fmt(R.cov,4)}</td></tr><tr><td class="l">r</td><td><b>${fmt(R.r,4)}</b></td></tr><tr><td class="l">R² = r²</td><td>${fmt(R.r*R.r,4)} (${pct(R.r*R.r,1)})</td></tr></table>
+  <p>Връзката е <b>${R.r>0?'положителна':'отрицателна'}</b> и <b>${ar<0.3?'слаба':ar<0.7?'умерена':'силна'}</b>. ${pct(R.r*R.r,1)} от разсейването на y се обяснява с x.</p>
+  <p><b>y спрямо x:</b> b<sub>yx</sub> = ${fmt(R.byx,4)}; y = ${fmt(a,4)} ${R.byx<0?'−':'+'} ${fmt(Math.abs(R.byx),4)}·x</p>
+  <p><b>x спрямо y:</b> b<sub>xy</sub> = ${fmt(R.bxy,4)}; x = ${fmt(R.mx-R.bxy*R.my,4)} ${R.bxy<0?'−':'+'} ${fmt(Math.abs(R.bxy),4)}·y</p>
+  <p class="hint">Проверка: b<sub>yx</sub>·b<sub>xy</sub> = ${fmt(R.byx*R.bxy,4)} = r².</p>`;
+  if(!isNaN(x0)) h+=`<p>Предвиждане при x = ${fmt(x0)}: y ≈ ${fmt(a+R.byx*x0,3)}</p>`;
+  h+=svgScatter(x,y,[{a,b:R.byx,c:'#1f6feb'},{a:R.my-R.mx/R.bxy,b:1/R.bxy,c:'#9aa5b5'}]).replace(/id="cp"/,`id="cp${++SCAT}"`).replace(/url\(#cp\)/g,`url(#cp${SCAT})`)+'<p class="hint">Синя линия – y спрямо x; сива – x спрямо y. Пресичат се в (x̄; ȳ).</p></div>';
+  show('c8_out',h);
+}
+function calc8s(){
+  const mx=num($('c8s_mx').value),my=num($('c8s_my').value),sx=num($('c8s_sx').value),sy=num($('c8s_sy').value),r=num($('c8s_r').value);
+  if([mx,my,sx,sy,r].some(isNaN)||sx<=0||sy<=0||r<-1||r>1) return err('c8s_out','Провери стойностите: σ &gt; 0, −1 ≤ r ≤ 1.');
+  const b1=r*sy/sx, b2=r*sx/sy;
+  show('c8s_out',`<div class="res">b<sub>yx</sub> = r·σ<sub>y</sub>/σ<sub>x</sub> = ${fmt(r)}·${fmt(sy)}/${fmt(sx)} = <b>${fmt(b1,4)}</b><br>y − (${fmt(my)}) = ${fmt(b1,4)}·(x − ${fmt(mx)}) → <b>y = ${fmt(b1,4)}x ${my-b1*mx<0?'−':'+'} ${fmt(Math.abs(my-b1*mx),4)}</b><br>
+  b<sub>xy</sub> = r·σ<sub>x</sub>/σ<sub>y</sub> = <b>${fmt(b2,4)}</b> → <b>x = ${fmt(b2,4)}y ${mx-b2*my<0?'−':'+'} ${fmt(Math.abs(mx-b2*my),4)}</b><br>R² = ${fmt(r*r,4)}</div>`);
+}
+function calc8k(){
+  const a=num($('c8k_a').value), b=num($('c8k_b').value); if(isNaN(a)||isNaN(b)) return err('c8k_out','Въведи двата коефициента.');
+  if(a*b<0) return err('c8k_out','Коефициентите имат различни знаци – това е невъзможно. Двата регресионни коефициента винаги са с еднакъв знак.');
+  if(a*b>1+1e-12) return show('c8k_out',`<div class="res bad">b<sub>yx</sub>·b<sub>xy</sub> = ${fmt(a*b,4)} &gt; 1 – невъзможно. Вероятно правите са разменени: опитай b<sub>yx</sub> = ${fmt(1/b,4)} и b<sub>xy</sub> = ${fmt(1/a,4)} (произведение ${fmt(1/(a*b),4)}).</div>`);
+  const r=Math.sign(a||b)*Math.sqrt(a*b);
+  show('c8k_out',`<div class="res">r² = b<sub>yx</sub>·b<sub>xy</sub> = ${fmt(a)}·${fmt(b)} = ${fmt(a*b,4)}<br>r = ${a<0?'−':'+'}√${fmt(a*b,4)} = <b>${fmt(r,4)}</b> (знакът е като на коефициентите)</div>`);
+}
+regEx('ex8',()=>{
+  const mx=rnd(-5,20), my=rnd(-10,30), sx=rnd(1,6), sy=rnd(1,8), r=pick([-0.9,-0.8,-0.6,-0.5,0.4,0.5,0.6,0.7,0.8,0.9]);
+  const b=r*sy/sx, a=my-b*mx;
+  return {q:`<p>x̄ = ${mx}, ȳ = ${my}, σ<sub>x</sub> = ${sx}, σ<sub>y</sub> = ${sy}, r = ${fmt(r)}.</p><p>Регресионната права на y спрямо x е y = a + b·x. Намери b и a (до 0,01).</p>`,
+   parts:[{label:'b =',ans:b,tol:0.011},{label:'a =',ans:a,tol:0.011}],
+   sol:`b = r·σ<sub>y</sub>/σ<sub>x</sub> = ${fmt(r)}·${sy}/${sx} = ${fmt(b,4)}. Правата минава през (x̄; ȳ): a = ȳ − b·x̄ = ${my} − (${fmt(b,4)})·${mx} = ${fmt(a,4)}.`};
+});
+
+/* ================= ТЕМА 9 ================= */
+function zOf(c){ return PhiInv(1-(1-c)/2); }
+function calc9m(){
+  const x=num($('c9m_x').value), s=num($('c9m_s').value), n=num($('c9m_n').value), c=+$('c9m_c').value;
+  if([x,s,n].some(isNaN)||s<=0||n<1) return err('c9m_out','Въведи x̄, σ &gt; 0 и n ≥ 1.');
+  const z=zOf(c), d=z*s/Math.sqrt(n);
+  show('c9m_out',`<div class="res">z = ${fmt(z,3)} (за ${c*100}%)<br>Стандартна грешка: σ/√n = ${fmt(s)}/√${fmt(n)} = ${fmt(s/Math.sqrt(n),4)}<br>Пределна грешка: Δ = ${fmt(z,3)}·${fmt(s/Math.sqrt(n),4)} = <b>${fmt(d,3)}</b><br>Интервал: <b>[${fmt(x-d,3)}; ${fmt(x+d,3)}]</b><br><span class="hint">Ако n се увеличи 4 пъти, Δ става ${fmt(d/2,3)}.</span></div>`);
+}
+function calc9p(){
+  const k=num($('c9p_k').value), n=num($('c9p_n').value), c=+$('c9p_c').value;
+  if(isNaN(k)||isNaN(n)||n<1||k<0||k>n) return err('c9p_out','Нужно е 0 ≤ брой ≤ n.');
+  const p=k/n, z=zOf(c), d=z*Math.sqrt(p*(1-p)/n);
+  show('c9p_out',`<div class="res">p̂ = ${fmt(k)}/${fmt(n)} = ${fmt(p,4)} (${pct(p,2)})<br>Δ = ${fmt(z,3)}·√(${fmt(p,4)}·${fmt(1-p,4)}/${fmt(n)}) = <b>${fmt(d,4)}</b> (${fmt(d*100,2)} п.п.)<br>Интервал: <b>[${pct(p-d,2)}; ${pct(p+d,2)}]</b></div>`);
+}
+function calc9n(){
+  const t=$('c9n_t').value, c=+$('c9n_c').value; let s=num($('c9n_s').value), e=num($('c9n_e').value); const z=zOf(c);
+  if(isNaN(s)||isNaN(e)||e<=0||s<=0) return err('c9n_out','Въведи положителни стойности.');
+  if(t==='m'){ const n=Math.pow(z*s/e,2); show('c9n_out',`<div class="res">n = (z·σ/Δ)² = (${fmt(z,3)}·${fmt(s)}/${fmt(e)})² = ${fmt(n,2)} → закръгляме нагоре: <b>${Math.ceil(n-1e-9)}</b></div>`); }
+  else { if(s>1) s/=100; if(e>=1) e/=100; if(s>=1) return err('c9n_out','Делът трябва да е под 100%.');
+    const n=z*z*s*(1-s)/(e*e); show('c9n_out',`<div class="res">n = z²·p(1−p)/Δ² = ${fmt(z,3)}²·${fmt(s,3)}·${fmt(1-s,3)}/${fmt(e,3)}² = ${fmt(n,2)} → <b>${Math.ceil(n-1e-9)}</b></div>`); }
+}
+regEx('ex9',()=>{
+  const n=pick([36,49,64,81,100,144,225,400]), s=rnd(5,40), x=rnd(100,600), c=pick([0.90,0.95,0.99]), z=zOf(c), d=z*s/Math.sqrt(n);
+  const ctx=pick(['Средният месечен разход за транспорт на ученик','Средното време в социални мрежи (мин на ден)','Средната дневна сметка в ресторант','Средният пробег на скутер на едно зареждане']);
+  return {q:`<p>${ctx}: по извадка от n = ${n} е x̄ = ${x}, σ = ${s}.</p><p>Построй ${c*100}% доверителен интервал. Долна и горна граница (до 0,01):</p>`,
+   parts:[{label:'от',ans:x-d,tol:0.02},{label:'до',ans:x+d,tol:0.02}],
+   sol:`z = ${fmt(z,3)}; Δ = ${fmt(z,3)}·${s}/√${n} = ${fmt(z,3)}·${s}/${Math.sqrt(n)} = ${fmt(d,3)}. Интервал: ${x} ± ${fmt(d,3)} = [${fmt(x-d,3)}; ${fmt(x+d,3)}].`};
+});
+/* ================= ТЕМА 10 ================= */
+function calc10(){
+  const i=$('c10_i').value, t=$('c10_t').value.trim(), y=$('c10_y').value.trim(), c=$('c10_c').value.trim(), u=$('c10_u').value.trim();
+  let d=$('c10_d').value.trim(); if(!d){ const n=new Date(); d=`${String(n.getDate()).padStart(2,'0')}.${String(n.getMonth()+1).padStart(2,'0')}.${n.getFullYear()}`; $('c10_d').value=d; }
+  if(!t) return err('c10_out','Попълни името на таблицата.');
+  const s=`Източник: ${i}, ${t}${c?' ('+c+')':''}${y?', '+y+' г.':''}${u?'; '+u:''}, достъпено на ${d} г.`;
+  show('c10_out',`<div class="res"><p>${esc(s)}</p><button class="b2" onclick="navigator.clipboard&&navigator.clipboard.writeText(${JSON.stringify(s).replace(/"/g,'&quot;')})">Копирай</button></div>`);
+}
+function initT10(){
+  const pool=[
+    {q:'Коефициентът на безработица идва от:',o:['Преброяването','Наблюдението на работната сила','Бюджетите на домакинствата','ИПЦ'],a:1},
+    {q:'Делът на хората в риск от бедност идва от:',o:['EU-SILC (доходи и условия на живот)','Наблюдението на работната сила','Националните сметки','Статистиката на туризма'],a:0},
+    {q:'Колко души живеят в една община към 31.12 – това е:',o:['интервален показател','моментен показател','индекс','темп на прираст'],a:1},
+    {q:'Броят на живородените за годината е:',o:['моментен показател','интервален показател','относителна величина на структурата','процентен пункт'],a:1},
+    {q:'В таблица на Евростат до число стои „p“. Това значи:',o:['процент','предварителни данни','прекъсване на реда','няма данни'],a:1},
+    {q:'В таблица на Евростат вместо число стои „:“. Това значи:',o:['нула','няма данни','оценка','поверителни данни на фирма'],a:1},
+    {q:'Колко статистически района (NUTS 2) има в България?',o:['6','28','265','2'],a:0},
+    {q:'Каква е разликата между ЕС-27 и ЕС-28?',o:['няма разлика','ЕС-28 включва Обединеното кралство','ЕС-27 е без България','ЕС-28 е еврозоната'],a:1},
+    {q:'Коефициентът на раждаемост 8,5‰ означава:',o:['8,5% от жените са родили','8,5 родени на 1000 души от населението','8,5 деца на жена','8,5 хил. родени'],a:1},
+    {q:'Делът на хората, които пазаруват онлайн, идва от:',o:['изследването за ИКТ в домакинствата и при лицата','Преброяването','Бюджетите на домакинствата','Статистиката на туризма'],a:0},
+    {q:'Средният разход на член от домакинството за храна идва от:',o:['Бюджетите на домакинствата','Наблюдението на работната сила','Демографската статистика','Националните сметки'],a:0},
+    {q:'Брутният вътрешен продукт (БВП) се публикува в:',o:['Национални сметки','Бюджети на домакинствата','Преброяване','ИКТ изследване'],a:0},
+    {q:'Сравнение на безработицата между държавите от ЕС е най-удобно в:',o:['базата данни на Евростат','Преброяване 2021','прессъобщение на областна администрация','Инфостат, модул „Население“'],a:0},
+    {q:'Каква част от населението са жените в една област – това е:',o:['относителна величина на структурата','относителна величина на интензитета','индекс','абсолютна величина'],a:0}
+  ];
+  mcRender('mc10', shuffle(pool.slice()).slice(0,8).map(q=>{ const idx=shuffle([0,1,2,3]); return {q:q.q,o:idx.map(i=>q.o[i]),a:idx.indexOf(q.a),e:''}; }));
+  $('mc10').insertAdjacentHTML('beforeend','<button class="b2" onclick="initT10()">Нови въпроси</button>');
+}
+
+/* ================= ТЕМА 11 ================= */
+function initT11(){
+  mcRender('mc11',[
+    {q:'С колко са се увеличили нощувките общо спрямо юли 2025 г.?',o:['с 260 хил., или 5,2%','с 5,2 процентни пункта','с 260 хил., или 4,9%','с 6,9%'],a:0,e:'5 240 − 4 980 = 260 хил.; 260/4 980 = 5,2%. 4,9% се получава, ако се дели на 5 240 (грешно).'},
+    {q:'Как се е изменила заетостта на леглата?',o:['с 2,3%','с 2,3 процентни пункта','с 4,1 процентни пункта','с 58,4 процентни пункта'],a:1,e:'58,4 − 56,1 = 2,3 п.п. Относително това е 2,3/56,1 ≈ 4,1%, а не 4,1 п.п.'},
+    {q:'Какъв дял от нощувките през юли 2026 г. са на чужденци?',o:['34,9%','6,9%','65,1%','186,3%'],a:2,e:'3 410/5 240 = 0,651 → 65,1%. 186,3% е отношението чужденци/българи.'},
+    {q:'Средно колко нощувки се падат на едно пренощувало лице през юли 2026 г.?',o:['около 0,25','около 3,9','около 4,0','около 5,2'],a:2,e:'5 240/1 310 = 4,0. През юли 2025 г. е 4 980/1 270 ≈ 3,92.'},
+    {q:'Колко е средният приход от една нощувка през юли 2026 г.?',o:['около 17,7 евро','около 56,5 евро','около 54,4 евро','около 226 евро'],a:1,e:'296 млн./5,24 млн. ≈ 56,5 евро. 54,4 е стойността за юли 2025 г.; 226 е приход на пренощувало лице.'},
+    {q:'Кое твърдение следва от публикацията?',o:['Средният приход на нощувка е намалял','Средният приход на нощувка се е увеличил, защото приходите растат по-бързо от нощувките','Чужденците харчат повече на нощувка от българите','Нощувките на българи растат по-бързо от тези на чужденци'],a:1,e:'Приходи +9,2%, нощувки +5,2% → приходът на нощувка расте (1,092/1,052 − 1 ≈ +3,8%). За разходите по националност няма данни.'},
+    {q:'Какъв дял от нощувките в страната се падат на областите Бургас и Варна заедно?',o:['около 31%','около 38%','около 69%','около 3 620%'],a:2,e:'(1 980 + 1 640)/5 240 = 3 620/5 240 ≈ 69,1%.'},
+    {q:'Кое НЕ може да се заключи само от публикацията?',o:['Бургас има най-много нощувки','В Смолян има най-много нощувки на човек от местното население','Нощувките на чужденци са повече от тези на българи','Местата за настаняване са 3 920'],a:1,e:'За нощувки на човек от населението трябва броят на населението по области, а той не е в публикацията.'},
+    {q:'Ако нощувките растат със същия темп и през юли 2027 г., колко ще бъдат приблизително?',o:['5 500 хил.','5 514 хил.','5 240 хил.','5 760 хил.'],a:1,e:'5 240 × 1,0522 ≈ 5 514 хил. 5 500 е 5 240 + 260 (същият абсолютен прираст, а не темп).'},
+    {q:'Каква част от общото увеличение на нощувките се дължи на българските граждани?',o:['около 2,2%','около 15,4%','около 35%','около 84,6%'],a:1,e:'Увеличение при българите: 1 830 − 1 790 = 40 хил. от общо 260 хил. → 40/260 ≈ 15,4%. 84,6% е делът на чужденците в увеличението.'}
+  ]);
+}
+
+/* ================= ТЕМА 12: ГЕНЕРАТОРИ ЗА ТЕСТА ================= */
+// всеки генератор връща {cat, q, opts:[4 текста], a:индекс, e:обяснение}
+function mcNum(correct, wrongs, f){
+  const seen=new Set([f(correct)]), opts=[f(correct)];
+  for(const w of wrongs){ const s=f(w); if(isFinite(w)&&!seen.has(s)){ seen.add(s); opts.push(s); } if(opts.length===4) break; }
+  let k=1; while(opts.length<4){ const w=correct*(1+0.17*k*(k%2?1:-1))+0.013*k; const s=f(w); if(!seen.has(s)){ seen.add(s); opts.push(s);} k++; }
+  const order=shuffle([0,1,2,3]); return {opts:order.map(i=>opts[i]), a:order.indexOf(0)};
+}
+const f3=v=>fmt(v,3), f2=v=>fmt(v,2), fp=v=>fmt(v*100,1)+'%';
+const GEN = {
+  cross(){ const a=rnd(30,140),b=rnd(30,140),c=rnd(30,140),d=rnd(30,140), T=a+b+c+d;
+    const ctx=pick([['Жени','Мъже','Пазаруват онлайн','Не пазаруват онлайн'],['Град','Село','Имат кола','Нямат кола'],['Малки фирми','Големи фирми','Изнасят','Не изнасят']]);
+    const kind=rnd(0,2); let corr, q;
+    const tbl=`<table class="t"><tr><th></th><th>${ctx[2]}</th><th>${ctx[3]}</th></tr><tr><td class="l">${ctx[0]}</td><td>${a}</td><td>${b}</td></tr><tr><td class="l">${ctx[1]}</td><td>${c}</td><td>${d}</td></tr></table>`;
+    if(kind===0){ corr=a/(a+b); q=`Какъв дял от „${ctx[0]}“ са „${ctx[2]}“?`; }
+    else if(kind===1){ corr=a/(a+c); q=`Какъв дял от „${ctx[2]}“ са „${ctx[0]}“?`; }
+    else { corr=(a+c)/T; q=`Какъв дял от всички са „${ctx[2]}“?`; }
+    const m=mcNum(corr,[a/(a+b),a/(a+c),a/T,(a+c)/T,b/(a+b)].filter(v=>Math.abs(v-corr)>1e-9),fp);
+    return {cat:'Кръстосана таблица',q:tbl+q,opts:m.opts,a:m.a,e:`Знаменателят е групата след „от“. Верен: ${fp(corr)}.`}; },
+  ppoints(){ for(let t=0;t<50;t++){ const q=GEN._pp(); if(new Set(q.opts).size===4) return q; } return GEN._pp(); },
+  _pp(){ const p1=rndf(4,20,1); let p2=p1; while(Math.abs(p2-p1)<0.3) p2=+(p1+rndf(-3,3,1)).toFixed(1); const dp=p2-p1, rel=(p2-p1)/p1;
+    const opts=shuffle([`с ${fmt(Math.abs(dp),1)} процентни пункта`,`с ${fmt(Math.abs(dp),1)}%`,`с ${fmt(Math.abs(rel)*100,1)} процентни пункта`,`с ${fmt(p2,1)} процентни пункта`]);
+    const corrS=`с ${fmt(Math.abs(dp),1)} процентни пункта`;
+    return {cat:'Проценти и п.п.',q:`Делът на младите хора, които живеят с родителите си, се е изменил от ${fmt(p1,1)}% на ${fmt(p2,1)}%. Кое описание е вярно (по абсолютна стойност)?`,opts,a:opts.indexOf(corrS),e:`Разлика на два процента се дава в процентни пунктове: ${fmt(p2,1)} − ${fmt(p1,1)} = ${fmt(dp,1)} п.п. Относителното изменение е ${fmt(rel*100,1)}%.`}; },
+  index(){ const g1=rndf(-6,14,1), g2=rndf(-6,14,1); const tot=(1+g1/100)*(1+g2/100)-1;
+    const m=mcNum(tot,[(g1+g2)/100,(g1+g2)/200,g1*g2/10000,tot+0.01],fp);
+    return {cat:'Динамика',q:`Цената на електроенергията се е изменила с ${fmt(g1,1)}% през първата година и с ${fmt(g2,1)}% през втората. Какво е изменението за двете години общо?`,opts:m.opts,a:m.a,e:`Коефициентите се умножават: ${fmt(1+g1/100,3)} · ${fmt(1+g2/100,3)} = ${fmt(1+tot,4)} → ${fp(tot)}. Сборът на процентите е грешен.`}; },
+  central(){ const t=rnd(0,4);
+    if(t===0){ const mo=rnd(2,9), k=rnd(2,4), c=rnd(1,9); const m=mcNum(k*mo+c,[mo,k*mo,mo+c,k*(mo+c)],v=>fmt(v,0)); return {cat:'Средни',q:`Модата на X е ${mo}. Каква е модата на Y = ${k}X + ${c}?`,opts:m.opts,a:m.a,e:`Линейното преобразувание пренася модата: ${k}·${mo} + ${c} = ${k*mo+c}.`}; }
+    if(t===1){ const n1=rnd(10,40),n2=rnd(10,40),m1=rnd(3,9),m2=rnd(3,9)+0.5; const r=(n1*m1+n2*m2)/(n1+n2); const m=mcNum(r,[(m1+m2)/2,(m1+m2),m1*m2/(m1+m2)*2],f2); return {cat:'Средни',q:`В клас А (${n1} ученици) средният брой прочетени книги е ${fmt(m1)}, в клас Б (${n2} ученици) – ${fmt(m2)}. Каква е средната за двата класа заедно?`,opts:m.opts,a:m.a,e:`(${n1}·${fmt(m1)} + ${n2}·${fmt(m2)})/${n1+n2} = ${f2(r)}. Простата средна ${f2((m1+m2)/2)} е грешна, защото класовете са с различен брой ученици.`}; }
+    if(t===2){ const c=rnd(5,40), sd=rnd(2,9);
+      const o=shuffle([`средната се увеличава с ${c}, σ не се променя`,`средната и σ се увеличават с ${c}`,`средната не се променя, σ се увеличава с ${c}`,`и двете не се променят`]);
+      return {cat:'Средни',q:`Към заплатите на всички служители се добавят по ${c} евро. Стандартното отклонение е било ${sd}0 евро. Какво става?`,opts:o,a:o.indexOf(`средната се увеличава с ${c}, σ не се променя`),e:'Добавянето на константа премества всички стойности еднакво: средната расте с нея, разсейването не се мени.'}; }
+    if(t===3){ const o=shuffle(['Средна > Медиана > Мода','Мода > Медиана > Средна','Средна = Медиана = Мода','Медиана > Средна > Мода']);
+      return {cat:'Асиметрия',q:'Доходите на домакинствата имат дълга опашка надясно (малко много високи доходи). Кое подреждане е най-вероятно?',opts:o,a:o.indexOf('Средна > Медиана > Мода'),e:'При дясна асиметрия високите стойности дърпат средната нагоре: Mo < Me < x̄.'}; }
+    const n=rnd(40,80), k=rnd(4,Math.floor(n/4)); const p=(n-k)/n;
+    const m=mcNum(p,[k/n,1-p+0.05,(n-k-1)/n],v=>fmt(v*100,0)+'-и');
+    return {cat:'Процентили',q:`В клас от ${n} ученици само ${k} имат по-висока оценка на теста от Иво. На кой процентил приблизително е Иво?`,opts:m.opts,a:m.a,e:`${n-k} от ${n} са до неговата оценка: ${fmt(p*100,0)}% → около ${fmt(p*100,0)}-ия процентил.`}; },
+  classic(){ const t=rnd(0,2);
+    if(t===0){ const w=rnd(3,7), r=rnd(2,6), N=w+r, P=w/N*(w-1)/(N-1); const m=mcNum(P,[(w/N)**2,w/N,w*(w-1)/(N*N),2*w/N/(N-1)],f3);
+      return {cat:'Вероятности',q:`В кутия има ${w} бели и ${r} черни топки. Изваждаме 2 без връщане. Каква е вероятността двете да са бели?`,opts:m.opts,a:m.a,e:`${w}/${N} · ${w-1}/${N-1} = ${f3(P)}.`}; }
+    if(t===1){ const pa=rndf(0.6,0.95,2), pb=rndf(0.6,0.95,2), P=1-(1-pa)*(1-pb); const m=mcNum(P,[pa*pb,pa+pb-1,(pa+pb)/2,1-pa*pb],f3);
+      return {cat:'Вероятности',q:`Две независими системи за аларма сработват с вероятности ${fmt(pa)} и ${fmt(pb)}. Каква е вероятността да сработи поне едната?`,opts:m.opts,a:m.a,e:`1 − (1 − ${fmt(pa)})(1 − ${fmt(pb)}) = ${f3(P)}.`}; }
+    const w=pick([['СЕЛО',4,1],['ПАЗАР',5,2],['КАСА',4,2],['БАНКА',5,2],['ТАРИФА',6,2]]); const all=fact(w[1])/w[2]; const P=1/all;
+    const m=mcNum(P,[1/fact(w[1]),1/w[1],1/(all/2)],v=>'1/'+fmt(1/v,0));
+    return {cat:'Комбинаторика',q:`Буквите на думата „${w[0]}“ са написани на карти и се подреждат случайно в редица. Каква е вероятността да се получи точно „${w[0]}“?`,opts:m.opts,a:m.a,e:`Различните подреждания са ${w[1]}!${w[2]>1?'/2! (буквата А е два пъти)':''} = ${fmt(all,0)}; вероятността е 1/${fmt(all,0)}.`}; },
+  bayes(){ const pa=pick([20,30,40,60,70]), qa=rnd(2,15), qb=rnd(2,15); const pb=100-pa, D=pa*qa+pb*qb, t=rnd(0,1);
+    const ctx=pick([
+      {base:`Магазин получава ${pa}% от стоката си от фабрика А и ${pb}% от фабрика Б. Дефектни са ${qa}% от стоката на А и ${qb}% от стоката на Б.`,ev:'случайно избран продукт да е дефектен',given:'Случайно избран продукт е дефектен. Каква е вероятността да е от фабрика А?',a:'фабрика А',b:'фабрика Б'},
+      {base:`${pa}% от клиентите на една фирма са на оператор А, а ${pb}% – на оператор Б. Недоволни от връзката са ${qa}% от клиентите на А и ${qb}% от клиентите на Б.`,ev:'случаен клиент да е недоволен',given:'Случаен клиент е недоволен. Каква е вероятността да е на оператор А?',a:'оператор А',b:'оператор Б'},
+      {base:`${pa}% от автобусните курсове са по маршрут А, а ${pb}% – по маршрут Б. Закъсняват ${qa}% от курсовете по А и ${qb}% от курсовете по Б.`,ev:'случаен курс да закъснее',given:'Случаен курс е закъснял. Каква е вероятността да е по маршрут А?',a:'маршрут А',b:'маршрут Б'}]);
+    if(t===0){ const P=D/10000; const m=mcNum(P,[(qa+qb)/200,qa/100,pa*qa/10000,pb*qb/10000],v=>fmt(v,4)); return {cat:'Пълна вероятност',q:`${ctx.base} Каква е вероятността ${ctx.ev}?`,opts:m.opts,a:m.a,e:`${fmt(pa/100,2)}·${fmt(qa/100,2)} + ${fmt(pb/100,2)}·${fmt(qb/100,2)} = ${fmt(P,4)}.`}; }
+    const P=pa*qa/D; const m=mcNum(P,[qa/100,pa/100,qa/(qa+qb),pa*qa/10000],f3); return {cat:'Бейс',q:`${ctx.base} ${ctx.given}`,opts:m.opts,a:m.a,e:`От 1000: ${fmt(pa*qa/10,1)} от ${ctx.a} и ${fmt(pb*qb/10,1)} от ${ctx.b}. ${fmt(pa*qa/10,1)}/${fmt(D/10,1)} = ${f3(P)}.`}; },
+  binom(){ const n=rnd(4,10), p=pick([0.1,0.2,0.25,0.3,0.4,0.7,0.8]), t=rnd(0,1);
+    if(t===0){ const k=rnd(1,Math.min(3,n-1)); const P=binom(n,k,p); const m=mcNum(P,[Math.pow(p,k)*Math.pow(1-p,n-k),comb(n,k)*Math.pow(p,k),k/n,binom(n,k+1,p)],f3);
+      return {cat:'Биномно разпределение',q:`${fmt(p*100,0)}% от шофьорите не спазват ограничението на скоростта. Спираме случайно ${n} коли. Каква е вероятността точно ${k} от шофьорите да не го спазват?`,opts:m.opts,a:m.a,e:`C(${n},${k})·${fmt(p)}<sup>${k}</sup>·${fmt(1-p)}<sup>${n-k}</sup> = ${comb(n,k)}·… = ${f3(P)}.`}; }
+    const P=1-Math.pow(1-p,n); const m=mcNum(P,[Math.pow(1-p,n),n*p*Math.pow(1-p,n-1),p,1-Math.pow(1-p,n-1)],f3);
+    return {cat:'Биномно разпределение',q:`Вероятността едно семе да не покълне е ${fmt(p)}. Засяваме ${n} семена. Каква е вероятността поне едно да не покълне?`,opts:m.opts,a:m.a,e:`1 − P(всички покълват) = 1 − ${fmt(1-p)}<sup>${n}</sup> = ${f3(P)}.`}; },
+  normal(){ const ctx=pick([['Теглото на пакет ориз','г',1000,rnd(8,20)],['Времето за изпит','мин',rnd(80,110),rnd(10,20)],['Месечният разход за вода','€',rnd(20,35),rnd(3,7)],['Диаметърът на детайл','мм',50,rndf(0.2,0.6,1)]]);
+    const [nm,u,mu,sd]=ctx, z=pick([-2,-1.5,-1.2,-1,-0.8,0.5,0.8,1,1.25,1.5,2]), x=+(mu+z*sd).toFixed(2), t=rnd(0,1);
+    if(t===0){ const P=1-Phi(z); const m=mcNum(P,[Phi(z),1-Phi(z/2),0.5-Math.abs(Phi(z)-0.5),Math.abs(z)/10],f3); return {cat:'Нормално разпределение',q:`${nm} е N(${fmt(mu)} ${u}; ${fmt(sd)} ${u}). Каква част от стойностите са над ${fmt(x)} ${u}?`,opts:m.opts,a:m.a,e:`z = (${fmt(x)} − ${fmt(mu)})/${fmt(sd)} = ${fmt(z,2)}; P = 1 − Φ(${fmt(z,2)}) = ${f3(P)}.`}; }
+    const z2=Math.abs(z)+rndf(0.3,1,1), x2=+(mu+z2*sd).toFixed(2), x1=+(mu-Math.abs(z)*sd).toFixed(2), P=Phi(z2)-Phi(-Math.abs(z));
+    const m=mcNum(P,[Phi(z2)-Phi(Math.abs(z)),Phi(z2),1-P,Phi(z2)+Phi(-Math.abs(z))-0.5],f3);
+    return {cat:'Нормално разпределение',q:`${nm} е N(${fmt(mu)} ${u}; ${fmt(sd)} ${u}). Каква е вероятността стойността да е между ${fmt(x1)} и ${fmt(x2)} ${u}?`,opts:m.opts,a:m.a,e:`z₁ = ${fmt(-Math.abs(z),2)}, z₂ = ${fmt(z2,2)}; Φ(${fmt(z2,2)}) − Φ(${fmt(-Math.abs(z),2)}) = ${fmt(Phi(z2),4)} − ${fmt(Phi(-Math.abs(z)),4)} = ${f3(P)}.`}; },
+  normalInv(){ const t=rnd(0,1);
+    if(t===0){ const mu=rnd(10,60), sd=rnd(2,8), p=pick([0.05,0.1,0.9,0.95,0.975]); const x=mu+PhiInv(p)*sd; const m=mcNum(x,[mu-PhiInv(p)*sd,mu+PhiInv(p),mu+p*sd,mu+PhiInv(p)*sd*sd],f2);
+      return {cat:'Нормално разпределение',q:`Времето за обслужване е N(${mu} мин; ${sd} мин). Под колко минути са ${fmt(p*100,1)}% от обслужванията?`,opts:m.opts,a:m.a,e:`Φ(z) = ${fmt(p)} → z = ${fmt(PhiInv(p),3)}; x = ${mu} + (${fmt(PhiInv(p),3)})·${sd} = ${f2(x)}.`}; }
+    const sd=rnd(2,10), x=rnd(50,90), zz=pick([[1,0.8413],[1.5,0.9332],[2,0.9772],[-1,0.1587],[0.5,0.6915]]); const mu=x-zz[0]*sd;
+    const m=mcNum(mu,[x+zz[0]*sd,x-zz[1]*sd,x-sd,x],f2);
+    return {cat:'Нормално разпределение',q:`Признак е нормално разпределен със σ = ${sd}. Известно е, че P(X &lt; ${x}) = ${fmt(zz[1],4)}. Колко е средната μ?`,opts:m.opts,a:m.a,e:`Φ(z) = ${fmt(zz[1],4)} → z = ${fmt(zz[0])}; ${x} = μ + (${fmt(zz[0])})·${sd} → μ = ${f2(mu)}.`}; },
+  regression(){ const t=rnd(0,2);
+    if(t===0){ const A=pick([[0.25,3],[0.5,1.2],[0.4,2],[0.2,4],[-0.5,-1.6],[-0.3,-2.5],[0.8,1]]); const r=Math.sign(A[0])*Math.sqrt(A[0]*A[1]);
+      const m=mcNum(r,[A[0]*A[1],-r,Math.sqrt(A[0]/A[1])*Math.sign(A[0]),(A[0]+A[1])/2],f3);
+      return {cat:'Регресия',q:`Регресионните коефициенти са b<sub>yx</sub> = ${fmt(A[0])} и b<sub>xy</sub> = ${fmt(A[1])}. Колко е коефициентът на корелация r?`,opts:m.opts,a:m.a,e:`r² = ${fmt(A[0])}·${fmt(A[1])} = ${fmt(A[0]*A[1],3)}; r = ${f3(r)} (знакът е като на коефициентите).`}; }
+    if(t===1){ const mx=rnd(-5,10), my=rnd(-10,20), r=pick([0.5,0.6,0.8,-0.6,-0.8]), sx=rnd(1,5), sy=rnd(1,6), b=r*sy/sx, a=my-b*mx;
+      const S=(A,B)=>`y = ${fmt(B,2)}x ${A<0?'−':'+'} ${fmt(Math.abs(A),2)}`; const corr=S(a,b);
+      const opts=[corr,S(my-(r*sx/sy)*mx,r*sx/sy),S(mx-b*my,b),S(my+b*mx,b)]; const uniq=[...new Set(opts)]; while(uniq.length<4) uniq.push(S(a+uniq.length,b));
+      const o=shuffle(uniq.slice(0,4));
+      return {cat:'Регресия',q:`x̄ = ${mx}, ȳ = ${my}, σ<sub>x</sub> = ${sx}, σ<sub>y</sub> = ${sy}, r = ${fmt(r)}. Коя е регресионната права на y спрямо x?`,opts:o,a:o.indexOf(corr),e:`b = r·σ<sub>y</sub>/σ<sub>x</sub> = ${fmt(b,3)}; a = ȳ − b·x̄ = ${fmt(a,3)}.`}; }
+    const r=pick([0.5,0.6,0.7,0.8,0.9,-0.7]); const m=mcNum(r*r,[Math.abs(r),Math.sqrt(Math.abs(r)),1-r*r],fp);
+    return {cat:'Регресия',q:`Коефициентът на корелация между дохода и разходите за почивка е ${fmt(r)}. Каква част от разсейването на разходите се обяснява с дохода?`,opts:m.opts,a:m.a,e:`Коефициентът на детерминация е r² = ${fmt(r*r,2)} → ${fp(r*r)}.`}; },
+  inference(){ const t=rnd(0,3);
+    if(t===0){ const sd=rnd(5,20), e=rnd(1,4), c=pick([0.95,0.99]), z=zOf(c), n=Math.ceil(Math.pow(z*sd/e,2)-1e-9);
+      const m=mcNum(n,[Math.ceil(z*sd/e),Math.ceil(Math.pow(sd/e,2)),Math.ceil(Math.pow(2*sd/e,2))+3],v=>fmt(v,0));
+      return {cat:'Обем на извадката',q:`Колко единици трябва да има извадката, за да оценим средната с грешка до ${e} при ${c*100}% доверие, ако σ = ${sd}?`,opts:m.opts,a:m.a,e:`n = (${fmt(z,3)}·${sd}/${e})² = ${fmt(Math.pow(z*sd/e,2),2)} → ${n} (закръгля се нагоре).`}; }
+    if(t===1){ const o=shuffle(['да отхвърлим вярна нулева хипотеза','да не отхвърлим грешна нулева хипотеза','да приемем вярна алтернативна хипотеза','да изберем неслучайна извадка']);
+      return {cat:'Хипотези',q:'Грешка от I род е:',opts:o,a:o.indexOf('да отхвърлим вярна нулева хипотеза'),e:'Грешка от I род – отхвърляме H₀, въпреки че е вярна („фалшива тревога“). Вероятността ѝ е α.'}; }
+    if(t===2){ const o=shuffle(['интервалът става по-широк','интервалът става по-тесен','интервалът не се променя','средата на интервала се измества']);
+      return {cat:'Доверителен интервал',q:'При същата извадка увеличаваме нивото на доверие от 95% на 99%. Какво става с доверителния интервал?',opts:o,a:o.indexOf('интервалът става по-широк'),e:'По-голямото доверие изисква по-голямо z (2,576 вместо 1,96), затова интервалът е по-широк.'}; }
+    const k=pick([2,3,4]); const o=shuffle([`${k*k} пъти`,`${k} пъти`,`${k*k*k} пъти`,`√${k} пъти`]);
+    return {cat:'Доверителен интервал',q:`Колко пъти трябва да се увеличи обемът на извадката, за да стане доверителният интервал ${k} пъти по-тесен?`,opts:o,a:o.indexOf(`${k*k} пъти`),e:`Ширината е пропорционална на 1/√n, затова n трябва да се увеличи ${k}² = ${k*k} пъти.`}; }
+};
+const PLAN_=0;
+const PLAN=[['cross','ppoints','index'],['central'],['classic'],['bayes'],['binom'],['normal'],['normalInv','normal'],['regression'],['inference'],['cross','index','ppoints','central']];
+let CURTEST=null;
+function newTest(){
+  const gen1=g=>{ let q; for(let t=0;t<60;t++){ q=GEN[pick(g)](); if(new Set(q.opts).size===4) break; } return q; };
+  CURTEST = shuffle(PLAN.map(gen1)); CURTEST.checked=false;
+  let h=''; CURTEST.forEach((q,i)=>{ h+=`<div class="q" id="tq${i}"><div class="qt">${i+1}. ${q.q}</div>`;
+    q.opts.forEach((o,j)=>{ h+=`<label><input type="radio" name="tq${i}" value="${j}"> ${'АБВГ'[j]}) ${o}</label>`; });
+    h+=`<div class="expl"><span class="pill">${q.cat}</span> ${q.e}</div></div>`; });
+  show('testBox',h); show('testScore',''); renderTestKey();
+}
+function checkTest(){
+  if(!CURTEST) return; let pts=0, r=0, w=0, s=0;
+  CURTEST.forEach((q,i)=>{ const el=$('tq'+i), c=document.querySelector(`input[name=tq${i}]:checked`); el.classList.remove('right','wrong','skip'); el.classList.add('done');
+    if(!c){ el.classList.add('skip'); s++; } else if(+c.value===q.a){ el.classList.add('right'); pts+=1; r++; } else { el.classList.add('wrong'); pts-=0.33; w++; }
+    if(!el.querySelector('.ra')) el.querySelector('.expl').insertAdjacentHTML('afterbegin',`<b class="ra">Верен отговор: ${'АБВГ'[q.a]}. </b>`); });
+  const cats={}; CURTEST.forEach((q,i)=>{ const ok=$('tq'+i).classList.contains('right'); cats[q.cat]=cats[q.cat]||[0,0]; cats[q.cat][1]++; if(ok) cats[q.cat][0]++; });
+  const weak=Object.keys(cats).filter(k=>cats[k][0]<cats[k][1]);
+  show('testScore',`<div class="res"><div class="score">${fmt(pts,2)} от 10 точки (${fmt(pts*10,1)} от 100)</div>Верни: ${r} · Грешни: ${w} · Празни: ${s}${weak.length?`<p>Да се повтори: ${weak.map(k=>`<span class="pill">${k}</span>`).join(' ')}</p>`:'<p class="ok">Отлично!</p>'}</div>`);
+}
+function renderTestKey(){
+  if(!CURTEST) return;
+  $('testKey').innerHTML = '<div style="page-break-before:always"></div><h3>Отговори</h3><ol>'+CURTEST.map(q=>`<li><b>${'АБВГ'[q.a]}</b> – ${q.e}</li>`).join('')+'</ol>';
+}
+
+/* ================= ТЕМА 13 ================= */
+const CHK13=['Първата страница има име на отбора, училище, град, категория','Целите са формулирани като 3–4 конкретни въпроса','Използвани са само данните, дадени от НСИ','Всяка графика и таблица има номер, заглавие, мерни единици и източник','Под всяка графика има 2–3 изречения тълкуване с числа','Сравненията между региони са с относителни величини, където е нужно','Процентни пунктове и проценти са различени','Няма извод „корелацията доказва причина“','Изводите отговарят поред на всеки въпрос от целите','Посочени са ограниченията на данните','Докладът е до 8 страници','PDF е до 15 MB и е с името на отбора','Числата са проверени от друг член на отбора','Ментор е прочел целия доклад'];
+function initT13(){
+  let saved={}; try{ saved=JSON.parse(localStorage.getItem('chk13')||'{}'); }catch(e){}
+  $('chk13').innerHTML=CHK13.map((t,i)=>`<li><label><input type="checkbox" id="k13_${i}" ${saved[i]?'checked':''} onchange="saveT13()">${t}</label></li>`).join('');
+}
+function saveT13(){ const s={}; CHK13.forEach((t,i)=>{ if($('k13_'+i).checked) s[i]=1; }); try{ localStorage.setItem('chk13',JSON.stringify(s)); }catch(e){} }
+function calc13(){
+  const v=[1,2,3,4].map(i=>num($('c13_'+i).value)), s1=num($('c13_s1').value);
+  if(v.some(x=>isNaN(x)||x<0||x>10)) return err('c13_out','Оценките са от 0 до 10.');
+  const W=[20,40,25,15], tot=sum(v.map((x,i)=>x/10*W[i]));
+  let h=`<div class="res"><table class="t"><tr><th class="l">Раздел</th><th>Оценка</th><th>Тежест</th><th>Точки</th></tr>`;
+  ['Цели','Анализ на данните','Визия, структура, представяне','Изводи'].forEach((n,i)=>{ h+=`<tr><td class="l">${n}</td><td>${fmt(v[i])}/10</td><td>${W[i]}%</td><td>${fmt(v[i]/10*W[i],1)}</td></tr>`; });
+  h+=`<tr><th class="l">Втори етап</th><th></th><th>100%</th><th>${fmt(tot,1)}</th></tr></table>`;
+  if(!isNaN(s1)) h+=`<p>Крайна оценка: 0,25 · ${fmt(s1)} + 0,75 · ${fmt(tot,1)} = <b>${fmt(0.25*s1+0.75*tot,1)}</b></p>`;
+  const low=W.map((w,i)=>({i,lost:(10-v[i])/10*w})).sort((a,b)=>b.lost-a.lost)[0];
+  h+=`<p class="hint">Най-много точки губите в „${['Цели','Анализ на данните','Визия, структура, представяне','Изводи'][low.i]}“ (${fmt(low.lost,1)} т.). Там е най-изгодно да се подобри.</p></div>`;
+  show('c13_out',h);
+}
+
+/* ================= СТАРТ ================= */
+function initAll(){
+  const safe=f=>{ try{ f(); }catch(e){ console.error(e); } };
+  [initT1,initT2,initT3tab,initT3graphs,phiTable,initT10,initT11,initT13,newTest].forEach(safe);
+  Object.keys(EX).forEach(id=>safe(()=>exRender(id)));
+  safe(fillRefs);
+  safe(()=>{ $('g7_demo').innerHTML=svgNormal(0,1,-1,1)+'<p class="hint" style="text-align:center">Стандартно нормално разпределение N(0; 1); засенчено е 68% (между −1 и 1).</p>'; });
+  showTopic();
+}
+document.addEventListener('DOMContentLoaded', initAll);
+</script>
+</body></html>
