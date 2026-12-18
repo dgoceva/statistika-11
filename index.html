@@ -85,19 +85,37 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
 .press h4{font-family:"Segoe UI",Arial,sans-serif;margin-top:0}
 .ptable{display:none}
 .printonly{display:none}
+#navSel{display:none}
+.twrap{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+.pager{display:flex;justify-content:space-between;gap:10px;margin-top:26px;border-top:1px solid var(--line);padding-top:12px}
+.pager a{color:var(--acc);text-decoration:none;font-weight:600;font-size:15px}
+input[type=text]{max-width:100%}
 @media (max-width:860px){
+  header.top{position:static;padding:10px 12px}
+  header.top h1{font-size:16px}
+  header.top .sub{font-size:12px}
+  header.top .btns{display:none}
   .layout{display:block}
-  nav.side{position:static;width:auto;max-height:none;display:flex;flex-wrap:wrap}
-  nav.side a{font-size:13px;padding:4px 8px}
-  nav.side .grp{width:100%}
-  main{padding:10px}
-  section.topic{padding:14px}
+  nav.side{display:none}
+  #navSel{display:block;position:sticky;top:0;z-index:20;width:100%;font-size:16px;padding:10px;border:0;border-bottom:2px solid #16325c;border-radius:0;background:#e8f0fe;color:#16325c;font-weight:600}
+  main{padding:8px}
+  section.topic{padding:14px 12px;border-radius:8px}
+  section.topic h2{font-size:21px}
+  h3{font-size:17px}
+  .box{padding:10px 11px}
   .two{grid-template-columns:1fr}
+  .formula{font-size:16px;max-width:100%;overflow-x:auto}
+  table.t{font-size:13.5px}
+  table.t th,table.t td{padding:3px 6px}
+  textarea{font-size:16px}
+  input[type=text],select{font-size:16px}
+  input[type=text].sm{width:96px}
+  button.b,button.b2{padding:9px 14px;font-size:15px}
 }
 @media print{
   @page{margin:14mm}
   body{background:#fff;font-size:11.5pt}
-  header.top,nav.side,button,.noprint{display:none !important}
+  header.top,nav.side,#navSel,.pager,button,.noprint{display:none !important}
   main{padding:0}
   section.topic{border:0;padding:0;margin:0 0 10mm}
   body.p-current section.topic{display:none}
@@ -129,6 +147,7 @@ svg text{font-family:"Segoe UI",Arial,sans-serif}
     <button onclick="doPrint('p-test')" title="Печат на теста от тема 12, отговорите са накрая">🖨 Тест с отговори</button>
   </div>
 </header>
+<select id="navSel" onchange="location.hash=this.value" aria-label="Тема"></select>
 <div class="layout">
 <nav class="side" id="nav">
   <div class="grp">Основи</div>
@@ -1199,7 +1218,8 @@ function showTopic(){
   if(!$(h)) h='t0';
   document.querySelectorAll('section.topic').forEach(s=>s.classList.toggle('shown', s.id===h));
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+h));
-  window.scrollTo(0,0);
+  if($('navSel')) $('navSel').value='#'+h;
+  window.scrollTo(0,0); setTimeout(()=>window.scrollTo(0,0),0);
 }
 window.addEventListener('hashchange', showTopic);
 
@@ -1867,12 +1887,27 @@ function calc13(){
   show('c13_out',h);
 }
 
+/* ================= ТЕЛЕФОН: меню, таблици, напред/назад ================= */
+function initMobile(){
+  const links=[...document.querySelectorAll('#nav a')];
+  $('navSel').innerHTML=links.map(a=>`<option value="${a.getAttribute('href')}">${a.textContent.replace(/^(\d+|\?)/,'$1. ').replace('?. ','')}</option>`).join('');
+  document.querySelectorAll('table.t').forEach(t=>{ if(!t.parentElement.classList.contains('twrap') && t.parentElement.id!=='phiTable'){ const w=document.createElement('div'); w.className='twrap'; t.parentNode.insertBefore(w,t); w.appendChild(t); } });
+  const order=['t1','t2','t3','t4','t5','t6','t7','t8','t9','t10','t11','t12','t13'];
+  const name=id=>{ const a=links.find(l=>l.getAttribute('href')==='#'+id); return a?a.textContent.replace(/^\d+/,''):''; };
+  order.forEach((id,i)=>{ const sec=$(id); if(!sec) return;
+    const prev=i>0?`<a href="#${order[i-1]}">← ${i}. ${name(order[i-1])}</a>`:'<span></span>';
+    const next=i<order.length-1?`<a href="#${order[i+1]}">${i+2}. ${name(order[i+1])} →</a>`:'<span></span>';
+    sec.insertAdjacentHTML('beforeend',`<div class="pager">${prev}${next}</div>`); });
+  $('t0').insertAdjacentHTML('beforeend','<div class="pager"><span></span><a href="#t1">1. Статистика и НСИ →</a></div>');
+}
+
 /* ================= СТАРТ ================= */
 function initAll(){
   const safe=f=>{ try{ f(); }catch(e){ console.error(e); } };
   [initT1,initT2,initT3tab,initT3graphs,phiTable,initT10,initT11,initT13,newTest].forEach(safe);
   Object.keys(EX).forEach(id=>safe(()=>exRender(id)));
   safe(fillRefs);
+  safe(initMobile);
   safe(()=>{ $('g7_demo').innerHTML=svgNormal(0,1,-1,1)+'<p class="hint" style="text-align:center">Стандартно нормално разпределение N(0; 1); засенчено е 68% (между −1 и 1).</p>'; });
   showTopic();
 }
